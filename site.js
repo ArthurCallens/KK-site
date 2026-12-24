@@ -1,3 +1,5 @@
+// de Engelse pagina's gebruiken dit bestand ook
+const EN=document.documentElement.lang.startsWith('en'), T=(nl,en)=>EN?en:nl;
 function start(){
   const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
   // menu op gsm
@@ -23,18 +25,18 @@ function start(){
 }
 
 // ---------- agenda: DSA-gegevens (dsa.js) plus eigen evenementen (evenementen.js) ----------
-const SOORTEN={podium:'Concerten en voorstellingen',kennis:'Audities en proeflessen',repetitie:'Repetities en lessen',leden:'Ledenactiviteiten'};
+const SOORTEN=T({podium:'Concerten en voorstellingen',kennis:'Audities en proeflessen',repetitie:'Repetities en lessen',leden:'Ledenactiviteiten'},{podium:'Concerts and performances',kennis:'Auditions and trial classes',repetitie:'Rehearsals and classes',leden:'Member activities'});
 const KORT=Object.fromEntries(Object.entries(window.VERENIGINGEN||{}).map(([k,v])=>[k,v.kort]));
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
 // met ?vandaag=2026-09-20 achter het adres zie je de site zoals op die dag
 const VANDAAG=(new URLSearchParams(location.search).get('vandaag')||'').match(/^20\d\d-[01]\d-[0-3]\d$/)?.[0]||iso(new Date());
 const maak=(t,o={},...k)=>{const e=document.createElement(t);for(const [a,b] of Object.entries(o))a in e?e[a]=b:e.setAttribute(a,b);e.append(...k);return e};
-const nl=(d,o)=>new Date(d+'T12:00').toLocaleDateString('nl-BE',o);
+const nl=(d,o)=>new Date(d+'T12:00').toLocaleDateString(T('nl-BE','en-GB'),o);
 const naam=w=>(window.VERENIGINGEN||{})[w]?.naam||w;
 const webLink=u=>/^https?:\/\//.test(u||'');
 function alleEvenementen(){
   return [...((window.DSA||{}).evenementen||[]),...(window.EVENEMENTEN||[])]
-    .map(e=>({soort:'podium',uur:'',plaats:'',link:'',...e})).filter(e=>KORT[e.wie]).sort((a,b)=>(a.datum+a.uur).localeCompare(b.datum+b.uur));
+    .map(e=>({soort:'podium',uur:'',plaats:'',link:'',...e})).map(e=>EN?{...e,uur:e.uur.replace(/(\d{1,2})u(\d\d)?/g,(_,a,b)=>a+':'+(b||'00'))}:e).filter(e=>KORT[e.wie]).sort((a,b)=>(a.datum+a.uur).localeCompare(b.datum+b.uur));
 }
 // laatste dag van een evenement; wat vóór 6 uur 's ochtends eindigt, telt bij de avond ervoor
 function einde(e){
@@ -47,8 +49,8 @@ function rij(e,oud){
   const extra=[e.uur,e.plaats].filter(Boolean).join(', '); if(extra) p.append(', '+extra);
   const r=maak('article',{className:'ev'},
     maak('time',{dateTime:e.datum},String(+e.datum.slice(8)),maak('span',{textContent:oud?nl(e.datum,{month:'long',year:'numeric'}):nl(e.datum,{weekday:'long'})+', '+nl(e.datum,{month:'long'})})),
-    maak('div',{},maak('h3',{textContent:e.titel}),p));
-  if(webLink(e.link)) r.append(maak('a',{href:e.link,target:'_blank',rel:'noopener',textContent:'Meer info'}));
+    maak('div',{},maak('h3',{lang:'nl',textContent:e.titel}),p));
+  if(webLink(e.link)) r.append(maak('a',{href:e.link,target:'_blank',rel:'noopener',textContent:T('Meer info','More info')}));
   return r;
 }
 function agenda(){
@@ -73,7 +75,7 @@ function proef(alles,vandaag){
     li.style.setProperty('--bg',v.bg); li.style.setProperty('--fg',v.fg);
     li.append(maak('h3',{},w==='kk'?v.naam:maak('a',{href:w+'.html',textContent:v.naam})),
       maak('ul',{},...eigen.slice(0,4).map(e=>maak('li',{},maak('b',{textContent:nl(e.datum,{weekday:'short',day:'numeric',month:'short'})+(e.uur?', '+e.uur:'')}),' '+e.titel,e.plaats?maak('span',{textContent:e.plaats}):''))));
-    if(eigen.length>4) li.append(maak('a',{className:'rest',href:'evenementen.html',textContent:'Nog '+(eigen.length-4)+' in de agenda'}));
+    if(eigen.length>4) li.append(maak('a',{className:'rest',href:'evenementen.html',textContent:T(`Nog ${eigen.length-4} in de agenda`,`${eigen.length-4} more in the calendar`)}));
     return li}));
 }
 // agendapagina: links om je te abonneren (agenda/*.ics, gemaakt door bron/agenda_ics.py)
@@ -85,10 +87,10 @@ function abonneer(){
     const naam=f.wie.value==='iedereen'?'Kultureel Konvent Gent':f.wie.selectedOptions[0].textContent;
     [`https://calendar.google.com/calendar/render?cid=${q(w)}`,w,`https://outlook.office.com/calendar/0/addfromweb?url=${q(u)}&name=${q(naam)}`]
       .forEach((x,i)=>f.querySelector(`[data-soort="${i}"]`).href=x);
-    kopie.textContent='Kopieer de link';
+    kopie.textContent=T('Kopieer de link','Copy the link');
   };
   f.onsubmit=e=>e.preventDefault(); f.onchange=zet; zet();
-  kopie.onclick=async()=>{try{await navigator.clipboard.writeText(u);kopie.textContent='Gekopieerd'}catch{prompt('Kopieer deze link:',u)}};
+  kopie.onclick=async()=>{try{await navigator.clipboard.writeText(u);kopie.textContent=T('Gekopieerd','Copied')}catch{prompt(T('Kopieer deze link:','Copy this link:'),u)}};
 }
 // alle soorten staan standaard aan
 let kalMaand='', kalSoort=new Set(Object.keys(SOORTEN)), kalWie='';
@@ -111,11 +113,11 @@ function kalender(alles,vandaag){
     g.querySelector('h2').textContent=nl(d,{weekday:'long',day:'numeric',month:'long'});
     g.querySelector('div').replaceChildren(...lijst.map(e=>{
       const p=maak('p',{},maak('b',{textContent:naam(e.wie)}));
-      if(e.uur) p.append(', '+(einde(e)>e.datum?'vanaf '+nl(e.datum,{day:'numeric',month:'long'})+' ':'')+e.uur);
-      const a=maak('article',{},maak('h3',{textContent:e.titel}),p);
+      if(e.uur) p.append(', '+(einde(e)>e.datum?T('vanaf ','from ')+nl(e.datum,{day:'numeric',month:'long'})+' ':'')+e.uur);
+      const a=maak('article',{},maak('h3',{lang:'nl',textContent:e.titel}),p);
       if(e.plaats) a.append(maak('p',{textContent:e.plaats}));
-      const l=maak('p',{}); if(webLink(e.link)) l.append(maak('a',{href:e.link,target:'_blank',rel:'noopener',textContent:'Meer info'}),' ');
-      if(e.wie!=='kk') l.append(maak('a',{href:e.wie+'.html',textContent:'Naar '+naam(e.wie)})); a.append(l); return a}));
+      const l=maak('p',{}); if(webLink(e.link)) l.append(maak('a',{href:e.link,target:'_blank',rel:'noopener',textContent:T('Meer info','More info')}),' ');
+      if(e.wie!=='kk') l.append(maak('a',{href:e.wie+'.html',textContent:T('Naar ','To ')+naam(e.wie)})); a.append(l); return a}));
     g.showModal();
   }
   function teken(){
@@ -124,7 +126,7 @@ function kalender(alles,vandaag){
     $('.vorige').disabled=kalMaand<=eerste; $('.volgende').disabled=kalMaand>=laatste;
     $('.soorten').replaceChildren(...Object.entries(SOORTEN).map(([s,t])=>knop(kalSoort.has(s),t,()=>{kalSoort.has(s)?kalSoort.delete(s):kalSoort.add(s);teken();$('.soorten').children[Object.keys(SOORTEN).indexOf(s)].focus()})));
     const wie=['',...Object.keys(KORT)];
-    $('.wie').replaceChildren(...wie.map((w,i)=>{const b=knop(kalWie===w,w?KORT[w]:'Iedereen',()=>{kalWie=w;teken();$('.wie').children[i].focus()},w);if(w)b.prepend(punt());return b}));
+    $('.wie').replaceChildren(...wie.map((w,i)=>{const b=knop(kalWie===w,w?KORT[w]:T('Iedereen','Everyone'),()=>{kalWie=w;teken();$('.wie').children[i].focus()},w);if(w)b.prepend(punt());return b}));
     const zicht=alles.filter(e=>kalSoort.has(e.soort)&&(!kalWie||e.wie===kalWie)), volg=Object.keys(SOORTEN); let tel=0;
     const cellen=[...Array(leeg)].map(()=>maak('li',{className:'buiten'}));
     for(let i=1;i<=n;i++){
@@ -134,7 +136,7 @@ function kalender(alles,vandaag){
       const c=maak('li',{className:(l.length?'':'niets ')+(d===vandaag?'vandaag':'')});
       if(l.length){
         const b=maak('button',{type:'button',onclick:()=>dagOpen(d,l)},kop,...l.map(item));
-        if(l.length>4) b.append(maak('span',{className:'rest',textContent:'nog '+(l.length-3)}),);
+        if(l.length>4) b.append(maak('span',{className:'rest',textContent:T('nog '+(l.length-3),l.length-3+' more')}),);
         if(l.length>4) b.classList.add('veel');
         c.append(b);
       } else c.append(kop);
