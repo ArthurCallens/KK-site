@@ -14,4 +14,5 @@
 4. **Verenigingen**: laat elke vereniging haar eigen pagina nalezen.
 5. **Contact en instellingen**: kijk het mailadres en het rekeningnummer na.
 6. Zijn de statuten gewijzigd, laad dan bij **Bestuur** de nieuwe pdf op.
-7. Vraag alle verenigingen om hun activiteiten bij de DSA in te geven. Zo vult de kalender zichzelf.
+7. Wijs wie P.R. doet op de story-maker (zie [LEESMIJ.md](LEESMIJ.md)).
+8. Vraag alle verenigingen om hun activiteiten bij de DSA in te geven. Zo vult de kalender zichzelf.

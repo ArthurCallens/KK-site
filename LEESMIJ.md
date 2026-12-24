@@ -12,6 +12,13 @@
 
 Deze repo is openbaar: zet er geen documenten of foto's in die niet iedereen mag zien, ook niet tijdelijk. Oude versies blijven in de geschiedenis staan.
 
+## Extra's
+
+- **Story-maker voor P.R.**: `/story.html` achter het adres van de site. Kies een activiteit of een overzicht en download een story of post voor Instagram. De pagina staat niet in het menu.
+- **Kom eens proberen**: dit blok op de homepage verschijnt vanzelf zodra er binnen twee maanden audities, proeflessen of open repetities in de kalender staan.
+- **Zet het in je agenda**: bezoekers abonneren zich op de Agenda-pagina of bij een vereniging. Verandert het adres van de site, dan moeten zij zich opnieuw abonneren. Maak er dus pas reclame voor als het adres vaststaat.
+- **Vooruitkijken**: zet `?vandaag=2027-09-20` achter het adres om de homepage, agenda of story-maker te zien zoals op die dag.
+
 ## Er loopt iets mis
 
 - **Mijn wijziging staat niet online.** Kijk op GitHub onder Actions. Een rood kruisje betekent dat de bouw gestopt is; de vorige versie blijft dan gewoon online. Klik erop voor de foutmelding.
@@ -22,6 +29,7 @@ Deze repo is openbaar: zet er geen documenten of foto's in die niet iedereen mag
 
 - `inhoud/`: alle teksten, foto's en documenten. `.pages.yml` beschrijft het beheerscherm.
 - `bron/bouw.py` maakt de pagina's, `bron/vast/` bevat opmaak, script en lettertype.
+- `bron/agenda_ics.py` maakt de agenda's om op te abonneren, `bron/vast/story.js` is de story-maker.
 - `bron/haal_dsa.py` haalt de activiteiten op. De `REGELS` daarin bepalen of een titel een concert, auditie, repetitie of ledenactiviteit is.
 - Lokaal bouwen: `pip install pillow`, `python3 bron/haal_dsa.py`, `python3 bron/bouw.py`. Het resultaat staat in `site/`; `voorbeeld.html` is de hele site in één bestand.
 - `site/` staat niet in de repo. GitHub bouwt ze bij elke wijziging en zet ze op de branch `gh-pages`.

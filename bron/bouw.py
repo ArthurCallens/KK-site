@@ -5,6 +5,8 @@ import base64, json, os, re, shutil, sys
 from html import escape as h
 from io import BytesIO
 from pathlib import Path
+from urllib.parse import quote
+import agenda_ics
 ROOT = Path(__file__).parent.parent; SITE = ROOT/"site"; INHOUD = ROOT/"inhoud"
 def lees(f):
     try: return json.loads((INHOUD/f).read_text(encoding="utf-8"))
@@ -47,7 +49,7 @@ KLEUR = {"geel":("#fbea30","#2a0b12"),"bordeaux":("#a02738","#ffffff"),"groen":(
 V = {}
 for f in sorted((INHOUD/"verenigingen").glob("*.json"), key=lambda f: t(lees("verenigingen/"+f.name),"naam").casefold()):
     d = lees("verenigingen/"+f.name); k = f.stem
-    if not re.fullmatch(r"[a-z0-9-]+", k) or k in ("index","bestuur","evenementen","therminal","kk"): sys.exit(f"FOUT: de bestandsnaam '{f.name}' kan niet. Gebruik kleine letters, cijfers en streepjes.")
+    if not re.fullmatch(r"[a-z0-9-]+", k) or k in ("index","bestuur","evenementen","therminal","kk","story","iedereen"): sys.exit(f"FOUT: de bestandsnaam '{f.name}' kan niet. Gebruik kleine letters, cijfers en streepjes.")
     if not t(d,"naam"): sys.exit(f"FOUT: verenigingen/{f.name} heeft geen naam")
     bg, fg = KLEUR.get(d.get("kleur"), KLEUR["bordeaux"])
     V[k] = dict(naam=t(d,"naam"), kort=t(d,"kort") or t(d,"naam"), sub=t(d,"ondertitel"), doe=t(d,"categorie"), bg=bg, fg=fg, lead=t(d,"inleiding"), lang=d.get("taal") or "nl",
@@ -101,7 +103,16 @@ def kleur(v): return f'--bg:{v["bg"]};--fg:{v["fg"]}'
 NAMEN={k:dict(naam=v["naam"],kort=v["kort"],bg=v["bg"],fg=v["fg"]) for k,v in V.items() if k in Z}|{"kk":dict(naam="Kultureel Konvent",kort="KK",bg="#2a0b12",fg="#ffffff")}
 def js(o): return json.dumps(o,ensure_ascii=False).replace("<","\\u003c")
 BASIS="https://{}.github.io/{}/".format(*os.environ.get("GITHUB_REPOSITORY","ArthurCallens/KK-site").split("/")).replace("https://ArthurCallens","https://arthurcallens")
-def pagina(f, titel, oms, main, bg="#fff", fg="#2a0b12", verborgen=False):
+EIGEN=[dict(datum=t(e,"datum")[:10],titel=t(e,"titel"),wie=e.get("vereniging") or "kk",soort=e.get("soort") or "podium",uur=t(e,"uur"),plaats=t(e,"plaats"),link=adres(e.get("link"))) for e in lees("evenementen.json") if t(e,"datum") and t(e,"titel") and (not e.get("vereniging") or e["vereniging"] in Z)]
+(SITE/"evenementen.js").write_text("/* Automatisch gemaakt uit inhoud/evenementen.json */\nwindow.EVENEMENTEN="+js(EIGEN)+";\n",encoding="utf-8")
+try: DSA=json.loads((SITE/"dsa.json").read_text(encoding="utf-8"))
+except (OSError, ValueError): DSA={"evenementen":[]}; let_op("geen DSA-gegevens: draai eerst bron/haal_dsa.py")
+IN_AGENDA=agenda_ics.schrijf(SITE/"agenda", DSA["evenementen"]+EIGEN, NAMEN, DSA.get("bijgewerkt"))
+def abonneer(f, naam):
+    """Links om een agenda toe te voegen; site.js past ze aan aan de keuze op de agendapagina."""
+    u=BASIS+"agenda/"+f+".ics"; w=u.replace("https:","webcal:"); q=lambda x: quote(x,safe="")
+    return [("Google Agenda","https://calendar.google.com/calendar/render?cid="+q(w)),("Apple Agenda",w),("Outlook",f"https://outlook.office.com/calendar/0/addfromweb?url={q(u)}&name={q(naam)}")]
+def pagina(f, titel, oms, main, bg="#fff", fg="#2a0b12", verborgen=False, extra=""):
     nav="".join(f'<li><a href="{u}"{" aria-current=page" if u==f else ""}>{n}</a></li>' for u,n in NAV)
     soc="".join(f'<a href="{h(adres(CONTACT.get(n.lower())))}" target="_blank" rel="noopener">{n}</a>' for n in("Instagram","Facebook") if adres(CONTACT.get(n.lower())))
     namen=js(NAMEN)
@@ -132,7 +143,7 @@ def pagina(f, titel, oms, main, bg="#fff", fg="#2a0b12", verborgen=False):
 <section><h3>In Gent</h3>{lijst(links(CONTACT.get("gent")))}</section>
 </div><small>© Kultureel Konvent</small></footer>
 <script>window.VERENIGINGEN={namen};window.KK_BRON="{BASIS}"</script>
-<script src="dsa.js"></script><script src="evenementen.js"></script><script src="site.js"></script>
+<script src="dsa.js"></script><script src="evenementen.js"></script><script src="site.js"></script>{extra}
 </body></html>'''
 
 def week(kop):
@@ -152,6 +163,7 @@ P["index.html"]=pagina("index.html","Kultureel Konvent","Cultuur voor en door st
 <a class="knop pijl" href="#verenigingen">Vind je vereniging</a></div>{held()}</section>
 <section id="verenigingen"><div class="kies"><h2>{h(t(HOME,"keuze"))}</h2><div class="chips" role="group" aria-label="Kies een kunstvorm">{chips}</div></div><div class="vouw">{tegels}</div></section>
 {week(t(HOME,"repetities"))}
+<section class="band proef" id="proef" hidden><header><h2>{h(t(HOME,"proef_titel") or "Kom eens proberen")}</h2>{alineas(HOME.get("proef_tekst"))}</header><ul></ul></section>
 <section class="band agenda"><h2>Agenda</h2><div id="agenda-lijst" data-kort="1">{LEEG}</div><p class="meer"><a class="knop pijl" href="evenementen.html">Alle evenementen</a></p></section>
 <section class="over"><img src="{beeld(HOME.get("over_foto"))}" alt="Koor en orkest samen op het podium voor een volle zaal" loading="lazy"><div><h2>{h(t(HOME,"over_titel"))}</h2>
 {alineas(HOME.get("over_tekst"))}
@@ -166,6 +178,7 @@ for k,v in V.items():
     ft=v["fotos"]; lang=' lang="en"' if v["lang"]=="en" else ""
     top=f'<img src="{ft[0][0]}" alt="{h(ft[0][1])}">' if ft else ""; logo=f'<img src="{v["logo"]}" alt="Logo {h(v["naam"])}">' if v["logo"] else ""
     strook=f'<section class="strook" style="--n:{len(ft)-1}">{"".join(f'<img src="{b}" alt="{h(a)}" loading="lazy">' for b,a in ft[1:])}</section>' if len(ft)>1 else ""
+    ab='<div class="contact" lang="nl"><h2>Zet het in je agenda</h2><ul>'+"".join(f'<li><a href="{h(u)}" target="_blank" rel="noopener">{n}</a></li>' for n,u in abonneer(k,v["naam"]))+"</ul></div>" if k in Z and k in IN_AGENDA else ""
     volg=""
     if k in Z:
         i=K.index(k); vor,vol=K[i-1],K[(i+1)%len(K)]
@@ -173,7 +186,7 @@ for k,v in V.items():
     P[k+".html"]=pagina(k+".html",f'{v["naam"]} · Kultureel Konvent',v["lead"],f'''
 <div{lang}><section class="top" style="{kleur(v)}"><div><h1{' class="lang"' if len(v["naam"])>8 else ""}>{h(v["naam"])}</h1><p class="sub">{h(v["sub"])}</p></div>{top}</section>
 <section class="band blad"><div class="tekst"><p class="lead">{h(v["lead"],False)}</p>{tk}</div>
-<aside>{logo}<dl>{f}</dl><div class="contact">{c}</div></aside></section>
+<aside>{logo}<dl>{f}</dl><div class="contact">{c}</div>{ab}</aside></section>
 {strook}</div>
 {volg}''',v["bg"],v["fg"],k not in Z)
 
@@ -185,6 +198,11 @@ P["evenementen.html"]=pagina("evenementen.html","Agenda · Kultureel Konvent","C
 <div class="week-kop" aria-hidden="true">{"".join(f"<span>{d}</span>" for d in "maandag dinsdag woensdag donderdag vrijdag zaterdag zondag".split())}</div><ul class="dagen"></ul>
 <p class="geen" hidden>Geen activiteiten in deze maand met deze keuze.</p></section>
 <dialog id="dag" aria-labelledby="dag-titel"><button type="button" class="sluit">Sluiten</button><h2 id="dag-titel"></h2><div></div></dialog>
+<section class="band abonneer" id="abonneren"><div><h2>Zet het in je agenda</h2><p>Eén keer toevoegen volstaat. Nieuwe en gewijzigde activiteiten verschijnen daarna vanzelf.</p></div>
+<form><label>Van wie?<select name="wie"><option value="iedereen">Alle verenigingen</option>{"".join(f'<option value="{k}">{h(v["naam"])}</option>' for k,v in Z.items() if k in IN_AGENDA)}</select></label>
+<label class="vink"><input type="checkbox" name="alles">Ook repetities en ledenactiviteiten</label>
+<div class="knoppen">{"".join(f'<a class="knop" data-soort="{i}" href="{h(u)}" target="_blank" rel="noopener">{n}</a>' for i,(n,u) in enumerate(abonneer("iedereen","Kultureel Konvent Gent")))}<button type="button" class="kopie">Kopieer de link</button></div>
+<p class="klein">Google Agenda toevoegen lukt alleen op een computer. Daarna staat het ook op je gsm.</p></form></section>
 <section class="band agenda"><h2>Binnenkort</h2><div id="agenda-lijst">{LEEG}</div><div id="agenda-voorbij" class="voorbij" hidden><h2 class="tussen">Voorbij</h2><div></div></div></section>''',"#f08500","#1c070c")
 P["Therminal.html"]=pagina("Therminal.html","De Therminal · Kultureel Konvent","Studentenhuis De Therminal: adres en wekelijkse repetities van GUHO, GUK, GUSO en GUDc.",f'''
 <section class="ptop"><h1>De Therminal</h1><p>{h(t(THERMINAL,"inleiding"))}</p></section>
@@ -209,8 +227,23 @@ P["bestuur.html"]=pagina("bestuur.html","Bestuur · Kultureel Konvent","Het best
 <section class="band oud"><h2>Oud-besturen</h2><table class="stapel"><thead><tr>{"".join(f"<th>{c}</th>" for c in KOL)}</tr></thead><tbody>{oud}</tbody></table>
 <p>De voorzitters van vóór 2000, tot aan de oprichting in 1962, vind je in <a href="{ARCHIEF}" target="_blank" rel="noopener">het archief van de UGent</a>.</p></section>''',"#d42a0a","#ffffff")
 
-EIGEN=[dict(datum=t(e,"datum")[:10],titel=t(e,"titel"),wie=e.get("vereniging") or "kk",soort=e.get("soort") or "podium",uur=t(e,"uur"),plaats=t(e,"plaats"),link=adres(e.get("link"))) for e in lees("evenementen.json") if t(e,"datum") and t(e,"titel") and (not e.get("vereniging") or e["vereniging"] in Z)]
-(SITE/"evenementen.js").write_text("/* Automatisch gemaakt uit inhoud/evenementen.json */\nwindow.EVENEMENTEN="+js(EIGEN)+";\n",encoding="utf-8")
+# ---------- story-maker voor P.R. (niet in het menu) ----------
+FOTOS={k:[dict(f=b,a=a) for b,a in v["fotos"]] for k,v in Z.items()}
+handvat=re.search(r"instagram\.com/([\w.]+)",t(CONTACT,"instagram"))
+P["story.html"]=pagina("story.html","Story-maker · Kultureel Konvent","Maak een Instagram-story van de komende activiteiten.",f'''
+<section class="ptop"><h1>Story-maker</h1><p>Kies wat erop moet, download de afbeelding en zet ze op Instagram.</p></section>
+<section class="band maker"><form id="maker">
+<fieldset class="keuze"><legend>Wat wil je maken?</legend><label><input type="radio" name="vorm" value="een" checked>Eén activiteit</label><label><input type="radio" name="vorm" value="lijst">Overzicht</label></fieldset>
+<fieldset class="keuze"><legend>Formaat</legend><label><input type="radio" name="maat" value="1920" checked>Story</label><label><input type="radio" name="maat" value="1350">Post</label></fieldset>
+<fieldset><legend>Activiteiten</legend><p class="geen-ev" hidden>Er staat niets in de agenda. Voeg hieronder zelf iets toe.</p><ul id="keuzes"></ul>
+<details><summary>Zelf iets toevoegen</summary><div class="eigen"><label>Titel<input name="e-titel"></label><label>Datum<input type="date" name="e-datum"></label><label>Uur<input name="e-uur" placeholder="20u00"></label><label>Plaats<input name="e-plaats"></label><label>Vereniging<select name="e-wie"><option value="kk">Kultureel Konvent</option>{"".join(f'<option value="{k}">{h(v["naam"])}</option>' for k,v in Z.items())}</select></label><button type="button" class="knop" id="toevoegen">Voeg toe</button><p role="status"></p></div></details></fieldset>
+<label>Titel<input name="titel" maxlength="90"></label>
+<div class="tijd alleen-een"><label>Uur<input name="uur" maxlength="20"></label><label>Plaats<input name="plaats" maxlength="60"></label></div>
+<p class="alleen-een">Kijk het uur na: bij de DSA staat soms het uur waarop de zaal opengaat voor de opbouw.</p>
+<fieldset class="alleen-een"><legend>Foto</legend><div id="fotos"></div><label class="knop">Eigen foto kiezen<input type="file" accept="image/*" id="upload"></label></fieldset>
+<label>Onderaan<input name="onder" maxlength="40" value="{"@"+h(handvat[1]) if handvat else "Kultureel Konvent"}"></label></form>
+<div class="uitkomst"><canvas id="doek" width="1080" height="1920" role="img" aria-label="Voorbeeld van je afbeelding"></canvas><div class="knoppen"><button type="button" class="knop" id="download">Download</button><button type="button" class="kopie" id="deel" hidden>Delen</button></div></div></section>''',"#a02738","#ffffff",True,f'<script>window.FOTOS={js(FOTOS)}</script><script src="story.js"></script>')
+
 for f,s in P.items(): (SITE/f).write_text(s,encoding="utf-8")
 
 # ---------- voorbeeld.html: hele site in één bestand, om te tonen of door te sturen ----------
@@ -222,7 +255,7 @@ def klein(p):
     except ImportError: return uri(p,"image/webp")
 beeld={"beeld/"+p.name:klein(p) for p in sorted((SITE/"beeld").glob("*.webp"))}
 css=(SITE/"stijl.css").read_text().replace("fonts/familjen.woff2",uri(SITE/"fonts/familjen.woff2","font/woff2"))
-body={f:[re.search(r"<title>(.*?)</title>",s)[1],re.search(r'<body style="(.*?)"',s)[1],re.search(r"(?s)<body[^>]*>(.*?)<script>",s)[1].replace(f'href="{statuten.name}"',f'href="{BASIS}{statuten.name}"')] for f,s in P.items() if f[:-5] not in V or f[:-5] in Z}
+body={f:[re.search(r"<title>(.*?)</title>",s)[1],re.search(r'<body style="(.*?)"',s)[1],re.search(r"(?s)<body[^>]*>(.*?)<script>",s)[1].replace(f'href="{statuten.name}"',f'href="{BASIS}{statuten.name}"')] for f,s in P.items() if f!="story.html" and (f[:-5] not in V or f[:-5] in Z)}
 veilig=lambda o: json.dumps(o,ensure_ascii=False).replace("</","<\\/")
 script=(SITE/"site.js").read_text().replace("\nstart();\n","\n")
 (ROOT/"voorbeeld.html").write_text(f'''<!DOCTYPE html><html lang="nl-BE"><head><meta charset="utf-8"><title>Kultureel Konvent</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head><body><div id="app"></div>

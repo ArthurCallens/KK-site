@@ -19,13 +19,15 @@ function start(){
       lot(dicht).style.opacity='0'; lot(open).style.opacity='1';
     },1800);
   }
-  agenda();
+  agenda(); abonneer();
 }
 
 // ---------- agenda: DSA-gegevens (dsa.js) plus eigen evenementen (evenementen.js) ----------
 const SOORTEN={podium:'Concerten en voorstellingen',kennis:'Audities en proeflessen',repetitie:'Repetities en lessen',leden:'Ledenactiviteiten'};
 const KORT=Object.fromEntries(Object.entries(window.VERENIGINGEN||{}).map(([k,v])=>[k,v.kort]));
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+// met ?vandaag=2026-09-20 achter het adres zie je de site zoals op die dag
+const VANDAAG=(new URLSearchParams(location.search).get('vandaag')||'').match(/^20\d\d-[01]\d-[0-3]\d$/)?.[0]||iso(new Date());
 const maak=(t,o={},...k)=>{const e=document.createElement(t);for(const [a,b] of Object.entries(o))a in e?e[a]=b:e.setAttribute(a,b);e.append(...k);return e};
 const nl=(d,o)=>new Date(d+'T12:00').toLocaleDateString('nl-BE',o);
 const naam=w=>(window.VERENIGINGEN||{})[w]?.naam||w;
@@ -51,12 +53,42 @@ function rij(e,oud){
 }
 function agenda(){
   const doel=document.getElementById('agenda-lijst'); if(!doel) return;
-  const vandaag=iso(new Date()), alles=alleEvenementen();
+  const vandaag=VANDAAG, alles=alleEvenementen();
+  proef(alles,vandaag);
   const straks=alles.filter(e=>einde(e)>=vandaag&&(e.soort==='podium'||e.soort==='kennis'));
   if(straks.length) doel.replaceChildren(...straks.slice(0,doel.dataset.kort?3:20).map(e=>rij(e)));
   const oud=document.getElementById('agenda-voorbij'), voorbij=alles.filter(e=>einde(e)<vandaag&&e.soort==='podium').reverse();
   if(oud&&voorbij.length){oud.hidden=false;oud.querySelector('div').replaceChildren(...voorbij.slice(0,12).map(e=>rij(e,true)))}
   kalender(alles,vandaag);
+}
+// homepage: audities, proeflessen en open repetities van de komende twee maanden, per vereniging
+function proef(alles,vandaag){
+  const p=document.getElementById('proef'); if(!p) return;
+  const tot=new Date(vandaag+'T12:00'); tot.setDate(tot.getDate()+60);
+  const l=alles.filter(e=>e.soort==='kennis'&&einde(e)>=vandaag&&e.datum<=iso(tot)&&!/(tweede|2e|laatste) ronde/i.test(e.titel))
+    .filter((e,i,a)=>a.findIndex(x=>x.wie===e.wie&&x.datum===e.datum&&x.titel===e.titel)===i);
+  p.hidden=!l.length;
+  p.querySelector('ul').replaceChildren(...[...new Set(l.map(e=>e.wie))].map(w=>{
+    const v=window.VERENIGINGEN[w], eigen=l.filter(e=>e.wie===w), li=maak('li',{});
+    li.style.setProperty('--bg',v.bg); li.style.setProperty('--fg',v.fg);
+    li.append(maak('h3',{},w==='kk'?v.naam:maak('a',{href:w+'.html',textContent:v.naam})),
+      maak('ul',{},...eigen.slice(0,4).map(e=>maak('li',{},maak('b',{textContent:nl(e.datum,{weekday:'short',day:'numeric',month:'short'})+(e.uur?', '+e.uur:'')}),' '+e.titel,e.plaats?maak('span',{textContent:e.plaats}):''))));
+    if(eigen.length>4) li.append(maak('a',{className:'rest',href:'evenementen.html',textContent:'Nog '+(eigen.length-4)+' in de agenda'}));
+    return li}));
+}
+// agendapagina: links om je te abonneren (agenda/*.ics, gemaakt door bron/agenda_ics.py)
+function abonneer(){
+  const f=document.querySelector('.abonneer form'); if(!f) return;
+  const kopie=f.querySelector('.kopie'); let u='';
+  const zet=()=>{
+    u=window.KK_BRON+'agenda/'+f.wie.value+(f.alles.checked?'-alles':'')+'.ics'; const w=u.replace(/^https?:/,'webcal:'), q=encodeURIComponent;
+    const naam=f.wie.value==='iedereen'?'Kultureel Konvent Gent':f.wie.selectedOptions[0].textContent;
+    [`https://calendar.google.com/calendar/render?cid=${q(w)}`,w,`https://outlook.office.com/calendar/0/addfromweb?url=${q(u)}&name=${q(naam)}`]
+      .forEach((x,i)=>f.querySelector(`[data-soort="${i}"]`).href=x);
+    kopie.textContent='Kopieer de link';
+  };
+  f.onsubmit=e=>e.preventDefault(); f.onchange=zet; zet();
+  kopie.onclick=async()=>{try{await navigator.clipboard.writeText(u);kopie.textContent='Gekopieerd'}catch{prompt('Kopieer deze link:',u)}};
 }
 // alle soorten staan standaard aan
 let kalMaand='', kalSoort=new Set(Object.keys(SOORTEN)), kalWie='';

@@ -53,7 +53,7 @@ def main():
             raccord = re.match(r"(raccord|repetitie) ?\+ ?", titel, re.I)
             if raccord: titel = titel[raccord.end():]
             link = e["infolink"] or ""
-            uit.append({"datum":van.strftime("%Y-%m-%d"),"tot":tot.strftime("%Y-%m-%dT%H:%M"),"uur":"" if raccord else van.strftime("%Hu%M"),
+            uit.append({"id":str(e["id"]),"datum":van.strftime("%Y-%m-%d"),"tot":tot.strftime("%Y-%m-%dT%H:%M"),"uur":"" if raccord else van.strftime("%Hu%M"),
                         "titel":titel[0].upper()+titel[1:],"wie":wij,"soort":s,"plaats":re.sub(r"\s+"," ",e["location"] or "").strip(),
                         "link":link if re.match(r"https?://", link) else ""})
     if not uit: raise RuntimeError("geen activiteiten gekregen")

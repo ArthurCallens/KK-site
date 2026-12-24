@@ -194,6 +194,8 @@ content:
         options: { media: fotos, multiple: { max: 4 } }
       - { name: keuze, label: Titel boven de verenigingen, type: string }
       - { name: repetities, label: Titel boven de repetities, type: string }
+      - { name: proef_titel, label: Titel boven audities en proeflessen, type: string, description: "Dit blok verschijnt vanzelf zodra er audities, proeflessen of open repetities in de kalender staan." }
+      - { name: proef_tekst, label: Tekst bij audities en proeflessen, type: text }
       - { name: over_titel, label: Titel over het Konvent, type: string }
       - { name: over_tekst, label: Tekst over het Konvent, type: text }
       - { name: over_foto, label: Foto bij die tekst, type: image, options: { media: fotos } }
