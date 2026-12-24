@@ -124,7 +124,7 @@ P["evenementen.html"]=pagina("evenementen.html","Agenda · Kultureel Konvent","C
 <section class="band kal" id="kalender" hidden><header><h2 class="maand" aria-live="polite"></h2><div><button type="button" class="vorige" aria-label="Vorige maand"></button><button type="button" class="volgende" aria-label="Volgende maand"></button></div></header>
 <div class="filter soorten" role="group" aria-label="Soort activiteit"></div><div class="filter wie" role="group" aria-label="Vereniging"></div>
 <div class="week-kop" aria-hidden="true">{"".join(f"<span>{d}</span>" for d in "maandag dinsdag woensdag donderdag vrijdag zaterdag zondag".split())}</div><ul class="dagen"></ul>
-<p class="geen" hidden>Geen activiteiten in deze maand met deze keuze.</p></section>
+<p class="geen" hidden>Geen activiteiten in deze maand met deze keuze. Repetities en lessen kun je hierboven aanzetten.</p></section>
 <dialog id="dag" aria-labelledby="dag-titel"><button type="button" class="sluit">Sluiten</button><h2 id="dag-titel"></h2><div></div></dialog>
 <section class="band agenda"><h2>Binnenkort</h2><div id="agenda-lijst">{LEEG}</div><div id="agenda-voorbij" class="voorbij" hidden><h2 class="tussen">Voorbij</h2><div></div></div></section>''',"#f08500","#1c070c")
 P["Therminal.html"]=pagina("Therminal.html","De Therminal · Kultureel Konvent","Studentenhuis De Therminal: adres en wekelijkse repetities van GUHO, GUK, GUSO en GUDc.",f'''
