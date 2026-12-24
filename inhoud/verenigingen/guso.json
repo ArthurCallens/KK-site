@@ -1,0 +1,72 @@
+{
+  "naam": "GUSO",
+  "kort": "GUSO",
+  "verborgen": false,
+  "ondertitel": "Gents Universitair Symfonisch Orkest",
+  "categorie": "spelen",
+  "kleur": "rood",
+  "taal": "nl",
+  "inleiding": "Een bruisend symfonisch studentenorkest, helemaal door én voor studenten.",
+  "tekst": [
+    {
+      "kop": "",
+      "tekst": "Behalve samen musiceren staat GUSO garant voor een aangename sfeer, een hoop vrienden en motiverende stages. Naast de repetities is er tijdens het semester nog een resem andere activiteiten, zoals pizzadates, knotsgekke verkleedrepetities en cocktailavonden. En als bekroning van al dat harde repeteerwerk staan er elk jaar meerdere concerten op het programma!"
+    },
+    {
+      "kop": "Op stage",
+      "tekst": "Elk semester vertrekken we met het volledige orkest op stage. De herfststage vindt plaats binnen België, de voorjaarsstage is traditioneel een buitenlandse stage. Zo ging GUSO onder andere al naar Boedapest, Toscane, Hamburg en het zuiderse Valencia."
+    }
+  ],
+  "feiten": [
+    {
+      "wat": "Repetitie",
+      "info": "Woensdag 19u30, Trechterzaal"
+    },
+    {
+      "wat": "Stages",
+      "info": "Herfst in België, voorjaar in het buitenland"
+    },
+    {
+      "wat": "Concerten",
+      "info": "Meerdere per jaar"
+    }
+  ],
+  "links": [
+    {
+      "naam": "guso.be",
+      "adres": "http://guso.be"
+    },
+    {
+      "naam": "info@guso.be",
+      "adres": "info@guso.be"
+    },
+    {
+      "naam": "Instagram",
+      "adres": "https://www.instagram.com/g.u.s.o/"
+    },
+    {
+      "naam": "Facebook",
+      "adres": "https://www.facebook.com/GentsUniversitairSymfonischOrkest/"
+    }
+  ],
+  "logo": "/fotos/logo-guso.webp",
+  "fotos": [
+    {
+      "foto": "/fotos/guso-1.webp",
+      "beschrijving": "GUSO speelt onder leiding van de dirigent"
+    },
+    {
+      "foto": "/fotos/guso-2.webp",
+      "beschrijving": "Viool op tafel tijdens een repetitie"
+    },
+    {
+      "foto": "/fotos/guso-3.webp",
+      "beschrijving": "GUSO op het podium van een theaterzaal"
+    },
+    {
+      "foto": "/fotos/guso-4.webp",
+      "beschrijving": "Blazers van GUSO in zwart-wit"
+    }
+  ],
+  "dsa": "guso"
+}

@@ -1,0 +1,68 @@
+{
+  "naam": "Paasshow",
+  "kort": "Paasshow",
+  "verborgen": false,
+  "ondertitel": "Show van de studenten geneeskunde, 3e bachelor",
+  "categorie": "acteren",
+  "kleur": "baksteen",
+  "taal": "nl",
+  "inleiding": "Een sprankelende mix van humor, muziek en theater, met een knipoog naar het studentenleven en de geneeskundige wereld.",
+  "tekst": [
+    {
+      "kop": "",
+      "tekst": "In de weken vooraf werken enthousiaste geneeskundestudenten samen aan sketches, zangnummers en dansacts, waarbij creativiteit en zelfspot centraal staan. Iedere editie van de jaarlijkse show krijgt een eigen thema, dat op originele wijze wordt uitgewerkt in decor, kostuums en regie."
+    },
+    {
+      "kop": "Op of naast het podium",
+      "tekst": "Of je nu een doorwinterde showveteraan bent, een nieuwsgierige eerstejaars of gewoon zin hebt om te lachen met de geneeskundige miserie: iedereen is welkom, zowel op als naast het podium. De Paasshow biedt ruimte voor talent, plezier en verbondenheid, en vormt hét hoogtepunt van het tweede semester. Een traditie die je niet wil missen!"
+    }
+  ],
+  "feiten": [
+    {
+      "wat": "Wanneer",
+      "info": "Jaarlijks, tweede semester"
+    },
+    {
+      "wat": "Plaats",
+      "info": "Capitole Gent"
+    },
+    {
+      "wat": "Door",
+      "info": "Studenten UGent Geneeskunde"
+    },
+    {
+      "wat": "Op het podium",
+      "info": "Sketches, zang en dans"
+    }
+  ],
+  "links": [
+    {
+      "naam": "paasshow.be",
+      "adres": "https://www.paasshow.be"
+    },
+    {
+      "naam": "paasshowvzw@student.ugent.be",
+      "adres": "paasshowvzw@student.ugent.be"
+    }
+  ],
+  "logo": "/fotos/logo-paasshow.webp",
+  "fotos": [
+    {
+      "foto": "/fotos/paasshow-1.webp",
+      "beschrijving": "Dansact met lift op het podium"
+    },
+    {
+      "foto": "/fotos/paasshow-2.webp",
+      "beschrijving": "Acrobaten in blauw tegenlicht"
+    },
+    {
+      "foto": "/fotos/paasshow-3.webp",
+      "beschrijving": "Zangers in avondkledij op een rij"
+    },
+    {
+      "foto": "/fotos/paasshow-4.webp",
+      "beschrijving": "Scène met rode mantels en live orkest"
+    }
+  ],
+  "dsa": "paasshowvzw"
+}

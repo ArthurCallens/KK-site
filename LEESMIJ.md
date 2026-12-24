@@ -1,19 +1,28 @@
 # Website Kultureel Konvent
 
-- `site/` — de volledige website. De inhoud van deze map op de server zetten volstaat. De bestandsnamen zijn dezelfde als vroeger, dus oude links blijven werken.
-- `voorbeeld.html` — de hele site in één bestand, om te bekijken of door te sturen. Niet uploaden.
-- `bron/` — teksten (`inhoud.py`) en opmaak van de pagina's (`bouw.py`).
+**Iets aanpassen?** Ga naar [app.pagescms.org](https://app.pagescms.org), open KK-site, wijzig en klik op Save. Na enkele minuten staat het online.
+**Nieuw bestuur?** Lees [OVERDRACHT.md](OVERDRACHT.md).
 
-**Agenda en kalender:** komen automatisch van de DSA. Elke nacht haalt GitHub de activiteiten van alle verenigingen op en publiceert ze op GitHub Pages. Staat de site op een andere server, dan leest ze die gegevens vanzelf bij. Een activiteit klopt niet? Pas ze aan bij de DSA. Alleen wat daar niet staat, zet je in `site/evenementen.js`.
+## Wat vind je waar in het beheerscherm
 
-- Welke titels concert, auditie, repetitie of intern zijn, bepalen de `REGELS` in `bron/haal_dsa.py`.
-- Meteen verversen: op GitHub, Actions, "Publiceer testsite", Run workflow.
-- GitHub kan de nachtelijke taak stilleggen als er 60 dagen niets in de repo verandert. Zet ze dan terug aan onder Actions.
+- **Verenigingen**: teksten, foto's, links en kleur per vereniging. Met "Verbergen" haal je er een van de site zonder iets te verliezen.
+- **Extra evenementen**: alleen wat niet in de DSA-kalender staat. De rest komt elke nacht vanzelf van de DSA. Klopt daar iets niet, pas het dan aan bij de DSA.
+- **Bestuur**, **Oud-besturen**, **Wekelijkse repetities**, **Homepage**, **De Therminal**, **Contact en instellingen**.
+- **Foto's**: jpg, png of webp tot 15 MB. De site verkleint ze zelf.
 
-**Tekst, bestuur of repetitie-uren aanpassen:** wijzig `bron/inhoud.py`, voer `python3 bron/bouw.py` uit en upload `site/`.
+Deze repo is openbaar: zet er geen documenten of foto's in die niet iedereen mag zien, ook niet tijdelijk. Oude versies blijven in de geschiedenis staan.
 
-**Vereniging verbergen of terug tonen:** zet `verborgen=True` in `bron/inhoud.py`, of haal het weg. Studentenfanfare Ghendt en Prometheus staan nu verborgen.
+## Er loopt iets mis
 
-**Foto vervangen:** zet een `.webp` met dezelfde naam in `site/beeld/`.
+- **Mijn wijziging staat niet online.** Kijk op GitHub onder Actions. Een rood kruisje betekent dat de bouw gestopt is; de vorige versie blijft dan gewoon online. Klik erop voor de foutmelding.
+- **Ik wil iets terugdraaien.** Elke wijziging staat op GitHub onder Commits. Open ze om te zien wat er vroeger stond.
+- **De kalender ververst niet meer.** GitHub kan de nachtelijke taak stilleggen als er 60 dagen niets in de repo verandert. Zet ze terug aan onder Actions, "Publiceer site". Met "Run workflow" ververs je meteen.
 
-Lettertype: Familjen Grotesk (Open Font License), lokaal meegeleverd.
+## Voor wie aan de code werkt
+
+- `inhoud/`: alle teksten, foto's en documenten. `.pages.yml` beschrijft het beheerscherm.
+- `bron/bouw.py` maakt de pagina's, `bron/vast/` bevat opmaak, script en lettertype.
+- `bron/haal_dsa.py` haalt de activiteiten op. De `REGELS` daarin bepalen of een titel een concert, auditie, repetitie of ledenactiviteit is.
+- Lokaal bouwen: `pip install pillow`, `python3 bron/haal_dsa.py`, `python3 bron/bouw.py`. Het resultaat staat in `site/`; `voorbeeld.html` is de hele site in één bestand.
+- `site/` staat niet in de repo. GitHub bouwt ze bij elke wijziging en zet ze op de branch `gh-pages`.
+- Lettertype: Familjen Grotesk (Open Font License), lokaal meegeleverd.

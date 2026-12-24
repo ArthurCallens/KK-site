@@ -1,13 +1,68 @@
 #!/usr/bin/env python3
-"""Bouwt alle pagina's in site/ uit inhoud.py, plus voorbeeld.html (alles in één bestand)."""
-import base64, json, re, sys
+"""Bouwt de website in site/ uit de map inhoud/ (die je bewerkt via app.pagescms.org), plus voorbeeld.html (alles in één bestand).
+Eerst eventueel bron/haal_dsa.py draaien voor de kalender. Foto's verkleinen vraagt Pillow: pip install pillow"""
+import base64, json, os, re, shutil, sys
 from html import escape as h
+from io import BytesIO
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent))
-from inhoud import *
-Z = {k:v for k,v in V.items() if not v.get("verborgen")}   # zichtbare verenigingen
-TEL = ["nul","één","twee","drie","vier","vijf","zes","zeven","acht","negen","tien","elf","twaalf"][len(Z)]
-ROOT = Path(__file__).parent.parent; SITE = ROOT/"site"
+ROOT = Path(__file__).parent.parent; SITE = ROOT/"site"; INHOUD = ROOT/"inhoud"
+def lees(f):
+    try: return json.loads((INHOUD/f).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e: sys.exit(f"FOUT in inhoud/{f}: {e}")
+def let_op(t): print("LET OP:", t); os.environ.get("GITHUB_ACTIONS") and print(f"::warning::{t}")
+def t(d, k): return str(d.get(k) or "").strip()
+
+# de vorige kalendergegevens blijven bewaard, de rest wordt opnieuw gemaakt
+bewaar = {n:(SITE/n).read_bytes() for n in ("dsa.js","dsa.json") if (SITE/n).exists()}
+shutil.rmtree(SITE, ignore_errors=True); shutil.copytree(ROOT/"bron/vast", SITE); (SITE/"beeld").mkdir()
+for n,b in bewaar.items(): (SITE/n).write_bytes(b)
+if not bewaar: (SITE/"dsa.js").write_text("window.DSA={evenementen:[]};\n")
+
+# ---------- foto's: elke grootte en elk formaat mag, hier worden ze klein genoeg voor het web ----------
+def beeld(pad, breed=1500):
+    """'/fotos/naam.jpg' -> 'beeld/naam.webp'. Ontbreekt de foto, dan ''."""
+    if not pad: return ""
+    bron = INHOUD/"fotos"/Path(str(pad)).name
+    if not bron.exists(): let_op(f"foto {bron.name} bestaat niet"); return ""
+    doel = SITE/"beeld"/(re.sub(r"[^a-z0-9_-]+","-",bron.stem.lower()).strip("-")+("" if bron.suffix==".webp" else "-"+bron.suffix[1:].lower())+".webp")
+    if not doel.exists():
+        if bron.suffix == ".webp" and bron.stat().st_size < 600_000: shutil.copy(bron, doel)
+        else:
+            from PIL import Image, ImageOps
+            try: im = ImageOps.exif_transpose(Image.open(bron))
+            except Exception as e: let_op(f"foto {bron.name} is niet leesbaar ({e})"); return ""
+            im = im.convert("RGBA" if im.mode in ("RGBA","LA","P") else "RGB"); im.thumbnail((breed, breed*2)); im.save(doel, "WEBP", quality=80)
+    return "beeld/"+doel.name
+def adres(u):
+    """Maakt van wat iemand intikt een bruikbare link."""
+    u = (u or "").strip()
+    if re.fullmatch(r"[^@\s/:]+@[^@\s/]+", u): return "mailto:"+u
+    if re.match(r"(https?://|mailto:)", u): return u
+    return "https://"+u if re.match(r"[\w-]+(\.[\w-]+)+", u) else ""
+def links(l): return [(t(x,"naam") or t(x,"adres"), adres(x.get("adres"))) for x in l or [] if adres(x.get("adres"))]
+def alineas(s): return "".join(f"<p>{h(a.strip(),False)}</p>" for a in re.split(r"\n\s*\n", s or "") if a.strip())
+
+KLEUR = {"geel":("#fbea30","#2a0b12"),"bordeaux":("#a02738","#ffffff"),"groen":("#56ae33","#1c070c"),"oranje":("#f08500","#1c070c"),
+         "rood":("#d42a0a","#ffffff"),"limoen":("#d1d709","#2a0b12"),"baksteen":("#b03d18","#ffffff"),"pruim":("#4a101e","#ffffff")}
+V = {}
+for f in sorted((INHOUD/"verenigingen").glob("*.json"), key=lambda f: t(lees("verenigingen/"+f.name),"naam").casefold()):
+    d = lees("verenigingen/"+f.name); k = f.stem
+    if not re.fullmatch(r"[a-z0-9-]+", k) or k in ("index","bestuur","evenementen","therminal","kk"): sys.exit(f"FOUT: de bestandsnaam '{f.name}' kan niet. Gebruik kleine letters, cijfers en streepjes.")
+    if not t(d,"naam"): sys.exit(f"FOUT: verenigingen/{f.name} heeft geen naam")
+    bg, fg = KLEUR.get(d.get("kleur"), KLEUR["bordeaux"])
+    V[k] = dict(naam=t(d,"naam"), kort=t(d,"kort") or t(d,"naam"), sub=t(d,"ondertitel"), doe=t(d,"categorie"), bg=bg, fg=fg, lead=t(d,"inleiding"), lang=d.get("taal") or "nl",
+        tekst=[(t(b,"kop"), t(b,"tekst")) for b in d.get("tekst") or []], feiten=[(t(x,"wat"), t(x,"info")) for x in d.get("feiten") or []], links=links(d.get("links")),
+        logo=beeld(d.get("logo"),320), fotos=[(b, t(x,"beschrijving")) for x in d.get("fotos") or [] if (b:=beeld(x.get("foto")))], verborgen=bool(d.get("verborgen")))
+    if not V[k]["fotos"] and not V[k]["verborgen"]: let_op(f"{V[k]['naam']} heeft nog geen foto")
+Z = {k:v for k,v in V.items() if not v["verborgen"]}   # zichtbare verenigingen
+if not Z: sys.exit("FOUT: er is geen enkele zichtbare vereniging")
+TEL = dict(enumerate("nul één twee drie vier vijf zes zeven acht negen tien elf twaalf".split())).get(len(Z), str(len(Z)))
+HOME, CONTACT, BESTUUR, THERMINAL = (lees(f+".json") for f in ("home","contact","bestuur","therminal"))
+MAIL = t(CONTACT,"mail")
+WEEK = [(t(r,"dag"), t(r,"uur"), r["vereniging"], t(r,"zaal")) for r in lees("repetities.json") if r.get("vereniging") in Z]
+OUD = sorted(lees("oud-besturen.json"), key=lambda r: t(r,"jaar"), reverse=True)
+ARCHIEF = "http://www.ugent.be/nl/univgent/collecties/archief/collectie/studenten/verenigingen/kk.html"
+def som(l): return l[0] if len(l)==1 else ", ".join(l[:-1])+" en "+l[-1] if l else ""
 
 # ---------- logo: twee gespiegelde K's op een driehoeksrooster (O=buiten, L=midden, R=binnen) ----------
 X = {"O":0,"L":.866,"R":1.732}; GAP=.337; B=2*1.732+GAP
@@ -22,9 +77,6 @@ def pad(p, spiegel, s=100):
     return "M"+"L".join(pts)+"Z"
 VB=f"0 0 {B*100:.0f} 550"
 MERK=f'<svg viewBox="{VB}" aria-hidden="true">'+"".join(f'<path d="{pad(p,s)}"/>' for s in(0,1) for _,p in DRIE)+"</svg>"
-MERK_KLEUR=MERK
-for_kleur="".join(f'<path style="fill:{c}" d="{pad(p,s)}"/>' for s in(0,1) for c,p in DRIE)
-MERK_KLEUR=f'<svg viewBox="{VB}" aria-hidden="true">{for_kleur}</svg>'
 def held():
     o=f'<svg viewBox="{VB}" role="img" aria-label="Het logo van het Kultureel Konvent, gevuld met foto\'s van theater, dans, harmonie en koor"><defs>'
     im=""; vl=""
@@ -35,7 +87,8 @@ def held():
             o+=f'<clipPath id="{i}"><path d="{"".join(pad(p,s) for _,p in DRIE[a:b])}"/></clipPath>'
             x=0 if not s else (1.732+GAP)*100
             hh=350 if deel==0 else 250
-            im+=f'<image href="beeld/held-{n}.webp" x="{x:.1f}" y="{y*100}" width="173.2" height="{hh}" preserveAspectRatio="xMidYMid slice" clip-path="url(#{i})"/>'
+            foto=beeld((HOME.get("logofotos") or [])[n-1:n][0],700) if len(HOME.get("logofotos") or [])>=n else ""
+            if foto: im+=f'<image href="{foto}" x="{x:.1f}" y="{y*100}" width="173.2" height="{hh}" preserveAspectRatio="xMidYMid slice" clip-path="url(#{i})"/>'
         for j,(c,p) in enumerate(DRIE):
             c={GE:C,LI:GR}.get(c,c)                 # geel en limoen vallen weg op geel
             vl+=f'<path class="vlak" fill="{c}" style="opacity:{int(j in dicht[s])}" d="{pad(p,s)}"/>'
@@ -45,10 +98,13 @@ NAV=[("index.html#verenigingen","Verenigingen"),("evenementen.html","Agenda"),("
 def ext(u): return "" if u.startswith("mailto") else ' target="_blank" rel="noopener"'
 def lijst(l): return "<ul>"+"".join(f'<li><a href="{h(u)}"{ext(u)}>{h(n)}</a></li>' for n,u in l)+"</ul>"
 def kleur(v): return f'--bg:{v["bg"]};--fg:{v["fg"]}'
-NAMEN={k:dict(naam=v["naam"],bg=v["bg"],fg=v["fg"]) for k,v in V.items()}|{"kk":dict(naam="Kultureel Konvent",bg="#2a0b12",fg="#ffffff")}
+NAMEN={k:dict(naam=v["naam"],kort=v["kort"],bg=v["bg"],fg=v["fg"]) for k,v in V.items() if k in Z}|{"kk":dict(naam="Kultureel Konvent",kort="KK",bg="#2a0b12",fg="#ffffff")}
+def js(o): return json.dumps(o,ensure_ascii=False).replace("<","\\u003c")
+BASIS="https://{}.github.io/{}/".format(*os.environ.get("GITHUB_REPOSITORY","ArthurCallens/KK-site").split("/")).replace("https://ArthurCallens","https://arthurcallens")
 def pagina(f, titel, oms, main, bg="#fff", fg="#2a0b12", verborgen=False):
     nav="".join(f'<li><a href="{u}"{" aria-current=page" if u==f else ""}>{n}</a></li>' for u,n in NAV)
-    namen=json.dumps(NAMEN,ensure_ascii=False)
+    soc="".join(f'<a href="{h(adres(CONTACT.get(n.lower())))}" target="_blank" rel="noopener">{n}</a>' for n in("Instagram","Facebook") if adres(CONTACT.get(n.lower())))
+    namen=js(NAMEN)
     return f'''<!DOCTYPE html>
 <html lang="nl-BE">
 <head>
@@ -56,8 +112,8 @@ def pagina(f, titel, oms, main, bg="#fff", fg="#2a0b12", verborgen=False):
 <title>{h(titel)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{h(oms)}">
-<meta property="og:title" content="{h(titel)}"><meta property="og:description" content="{h(oms)}"><meta property="og:image" content="https://kultureelkonvent.ugent.be/beeld/omslag.webp">
-{"<meta name=robots content=noindex>" if verborgen else ""}<meta name="theme-color" content="{bg}">
+<meta property="og:title" content="{h(titel)}"><meta property="og:description" content="{h(oms)}"><meta property="og:image" content="{BASIS}{beeld(HOME.get("over_foto"))}">
+{"<meta name=robots content=noindex>" if verborgen or CONTACT.get("testversie") else ""}<meta name="theme-color" content="{bg}">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="stijl.css">
 </head>
@@ -68,54 +124,57 @@ def pagina(f, titel, oms, main, bg="#fff", fg="#2a0b12", verborgen=False):
 <nav id="nav" aria-label="Hoofdmenu"><ul>{nav}</ul></nav></header>
 <main id="inhoud">{main}</main>
 <footer id="contact"><div>
-<section><h2>Kultureel Konvent</h2><address>Hoveniersberg 24<br>9000 Gent</address>
+<section><h2>Kultureel Konvent</h2><address>{h(t(CONTACT,"straat"))}<br>{h(t(CONTACT,"gemeente"))}</address>
 <p class="groot"><a href="mailto:{MAIL}">{MAIL}</a></p>
-<p class="soc"><a href="https://www.instagram.com/kultureelkonvent/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/KultureelKonvent/" target="_blank" rel="noopener">Facebook</a></p>
-<p>Rekeningnummer BE12 7330 1036 5892<br>BIC KRED BE B</p></section>
-<section><h3>Andere konventen</h3>{lijst(KONVENTEN)}</section>
-<section><h3>In Gent</h3>{lijst(GENT)}</section>
+<p class="soc">{soc}</p>
+<p>Rekeningnummer {h(t(CONTACT,"iban"))}<br>BIC {h(t(CONTACT,"bic"))}</p></section>
+<section><h3>Andere konventen</h3>{lijst(links(CONTACT.get("konventen")))}</section>
+<section><h3>In Gent</h3>{lijst(links(CONTACT.get("gent")))}</section>
 </div><small>© Kultureel Konvent</small></footer>
-<script>window.VERENIGINGEN={namen}</script>
+<script>window.VERENIGINGEN={namen};window.KK_BRON="{BASIS}"</script>
 <script src="dsa.js"></script><script src="evenementen.js"></script><script src="site.js"></script>
 </body></html>'''
 
 def week(kop):
-    r="".join(f'<li><a href="{k}.html"><b>{d}</b><b class="t">{t}</b><b>{V[k]["naam"]}</b><span>{z}</span></a></li>' for d,t,k,z in WEEK)
-    return f'<section class="band week"><header><h2>{kop}</h2><p>GUHO, GUK, GUSO en GUDc repeteren elke week in studentenhuis De&nbsp;Therminal.</p></header><ul>{r}</ul></section>'
-LEEG='''<div class="leeg"><h3>Er staan nu geen nieuwe concerten of voorstellingen op de agenda.</h3><p>Volg ons op <a href="https://www.instagram.com/kultureelkonvent/" target="_blank" rel="noopener">Instagram</a>, of kijk op de pagina van een vereniging voor hun eigen kanalen.</p></div>'''
+    if not WEEK: return ""
+    r="".join(f'<li><a href="{k}.html"><b>{h(d)}</b><b class="t">{h(u)}</b><b>{h(V[k]["naam"])}</b><span>{h(z)}</span></a></li>' for d,u,k,z in WEEK)
+    return f'<section class="band week"><header><h2>{h(kop)}</h2><p>{h(som(list(dict.fromkeys(V[k]["naam"] for _,_,k,_ in WEEK))))} repeteren elke week in studentenhuis De&nbsp;Therminal.</p></header><ul>{r}</ul></section>'
+LEEG='''<div class="leeg"><h3>Er staan nu geen nieuwe concerten of voorstellingen op de agenda.</h3><p>Volg ons op <a href="'''+h(adres(CONTACT.get("instagram")))+'''" target="_blank" rel="noopener">Instagram</a>, of kijk op de pagina van een vereniging voor hun eigen kanalen.</p></div>'''
 
 P={}
 # ---------- home ----------
+def foto_tegel(v): return f'<img src="{v["fotos"][0][0]}" alt="" loading="lazy">' if v["fotos"] else ""
 chips="".join(f'<button type="button" data-k="{k}" aria-pressed="{str(k=="alles").lower()}">{k.capitalize()}</button>' for k in["alles"]+[d for d in["spelen","zingen","dansen","acteren","schrijven","tekenen"] if any(v["doe"]==d for v in Z.values())])
-tegels="".join(f'<a href="{k}.html" data-k="{v["doe"]}" style="{kleur(v)}"><figure><img src="beeld/{k}-1.webp" alt="" loading="lazy"></figure><div><h3>{h(v["naam"])}</h3><p>{h(v["sub"])}</p></div></a>' for k,v in Z.items())
+tegels="".join(f'<a href="{k}.html" data-k="{v["doe"]}" style="{kleur(v)}"><figure>{foto_tegel(v)}</figure><div><h3>{h(v["naam"])}</h3><p>{h(v["sub"])}</p></div></a>' for k,v in Z.items())
 P["index.html"]=pagina("index.html","Kultureel Konvent","Cultuur voor en door studenten van de Universiteit Gent. "+TEL.capitalize()+" verenigingen voor muziek, zang, dans, theater en beeldende kunst.",f'''
-<section class="held"><div><h1>Cultuur voor en door studenten</h1>
-<p>Het Kultureel Konvent is de koepel van de cultuurverenigingen aan de Universiteit Gent. {TEL.capitalize()} verenigingen, sinds 1962.</p>
+<section class="held"><div><h1>{h(t(HOME,"titel"))}</h1>
+<p>{h(t(HOME,"inleiding").replace("{aantal}",TEL.capitalize()))}</p>
 <a class="knop pijl" href="#verenigingen">Vind je vereniging</a></div>{held()}</section>
-<section id="verenigingen"><div class="kies"><h2>Waar heb je zin in?</h2><div class="chips" role="group" aria-label="Kies een kunstvorm">{chips}</div></div><div class="vouw">{tegels}</div></section>
-{week("Vier avonden per week muziek en dans")}
+<section id="verenigingen"><div class="kies"><h2>{h(t(HOME,"keuze"))}</h2><div class="chips" role="group" aria-label="Kies een kunstvorm">{chips}</div></div><div class="vouw">{tegels}</div></section>
+{week(t(HOME,"repetities"))}
 <section class="band agenda"><h2>Agenda</h2><div id="agenda-lijst" data-kort="1">{LEEG}</div><p class="meer"><a class="knop pijl" href="evenementen.html">Alle evenementen</a></p></section>
-<section class="over"><img src="beeld/omslag.webp" alt="Koor en orkest samen op het podium voor een volle zaal" loading="lazy"><div><h2>Kunst in al haar vormen</h2>
-<p>Het Konvent brengt studenten in contact met kunst in al haar vormen en uitingen, en geeft hen de gelegenheid zich ook op cultureel of artistiek gebied te ontplooien.</p>
-<p>Daarnaast behartigen we de belangen van de culturele studentenverenigingen en organiseren we gemeenschappelijke activiteiten voor onze leden.</p>
+<section class="over"><img src="{beeld(HOME.get("over_foto"))}" alt="Koor en orkest samen op het podium voor een volle zaal" loading="lazy"><div><h2>{h(t(HOME,"over_titel"))}</h2>
+{alineas(HOME.get("over_tekst"))}
 <p><a href="bestuur.html">Maak kennis met het bestuur</a></p></div></section>''',"#fbea30")
 
 # ---------- verenigingen ----------
 K=list(Z)
 for k,v in V.items():
-    t="".join(f"<h2>{h(r[3:],False)}</h2>" if r.startswith("## ") else f"<p>{h(r,False)}</p>" for r in v["tekst"].split("\n"))
+    tk="".join((f"<h2>{h(kop,False)}</h2>" if kop else "")+alineas(tx) for kop,tx in v["tekst"])
     f="".join(f"<dt>{h(a)}</dt><dd>{h(b)}</dd>" for a,b in v["feiten"])
     c=lijst(v["links"]) if v["links"] else f'<p>Vragen over deze vereniging? Mail het Konvent:</p><ul><li><a href="mailto:{MAIL}">{MAIL}</a></li></ul>'
-    al=v["alt"]; lang=f' lang="{v["lang"]}"' if "lang" in v else ""
+    ft=v["fotos"]; lang=' lang="en"' if v["lang"]=="en" else ""
+    top=f'<img src="{ft[0][0]}" alt="{h(ft[0][1])}">' if ft else ""; logo=f'<img src="{v["logo"]}" alt="Logo {h(v["naam"])}">' if v["logo"] else ""
+    strook=f'<section class="strook" style="--n:{len(ft)-1}">{"".join(f'<img src="{b}" alt="{h(a)}" loading="lazy">' for b,a in ft[1:])}</section>' if len(ft)>1 else ""
     volg=""
     if k in Z:
         i=K.index(k); vor,vol=K[i-1],K[(i+1)%len(K)]
         volg=f'<nav class="volg" aria-label="Andere verenigingen"><a href="{vor}.html" style="{kleur(V[vor])}"><span>Vorige</span>{h(V[vor]["naam"])}</a><a href="{vol}.html" style="{kleur(V[vol])}"><span>Volgende</span>{h(V[vol]["naam"])}</a></nav>'
     P[k+".html"]=pagina(k+".html",f'{v["naam"]} · Kultureel Konvent',v["lead"],f'''
-<div{lang}><section class="top" style="{kleur(v)}"><div><h1{' class="lang"' if len(v["naam"])>8 else ""}>{h(v["naam"])}</h1><p class="sub">{h(v["sub"])}</p></div><img src="beeld/{k}-1.webp" alt="{h(al[0])}"></section>
-<section class="band blad"><div class="tekst"><p class="lead">{h(v["lead"],False)}</p>{t}</div>
-<aside><img src="beeld/logo-{k}.webp" alt="Logo {h(v["naam"])}"><dl>{f}</dl><div class="contact">{c}</div></aside></section>
-<section class="strook" style="--n:{len(al)-1}">{"".join(f'<img src="beeld/{k}-{j+1}.webp" alt="{h(a)}" loading="lazy">' for j,a in enumerate(al) if j)}</section></div>
+<div{lang}><section class="top" style="{kleur(v)}"><div><h1{' class="lang"' if len(v["naam"])>8 else ""}>{h(v["naam"])}</h1><p class="sub">{h(v["sub"])}</p></div>{top}</section>
+<section class="band blad"><div class="tekst"><p class="lead">{h(v["lead"],False)}</p>{tk}</div>
+<aside>{logo}<dl>{f}</dl><div class="contact">{c}</div></aside></section>
+{strook}</div>
 {volg}''',v["bg"],v["fg"],k not in Z)
 
 # ---------- agenda, Therminal, bestuur ----------
@@ -128,27 +187,34 @@ P["evenementen.html"]=pagina("evenementen.html","Agenda · Kultureel Konvent","C
 <dialog id="dag" aria-labelledby="dag-titel"><button type="button" class="sluit">Sluiten</button><h2 id="dag-titel"></h2><div></div></dialog>
 <section class="band agenda"><h2>Binnenkort</h2><div id="agenda-lijst">{LEEG}</div><div id="agenda-voorbij" class="voorbij" hidden><h2 class="tussen">Voorbij</h2><div></div></div></section>''',"#f08500","#1c070c")
 P["Therminal.html"]=pagina("Therminal.html","De Therminal · Kultureel Konvent","Studentenhuis De Therminal: adres en wekelijkse repetities van GUHO, GUK, GUSO en GUDc.",f'''
-<section class="ptop"><h1>De Therminal</h1><p>Studentenhuis De Therminal op de Hoveniersberg is samen met de Overpoort zowat het centrale punt in het Gentse verenigingsleven.</p></section>
+<section class="ptop"><h1>De Therminal</h1><p>{h(t(THERMINAL,"inleiding"))}</p></section>
 {week("Wekelijkse repetities")}
-<section class="band plek"><address>Hoveniersberg 24<br>9000 Gent</address><div><p>Je vindt er verschillende zalen en ruimtes die ter beschikking staan van de verenigingen. Ook het Kultureel Konvent maakt gretig gebruik van de beschikbare faciliteiten.</p><a class="knop pijl" href="https://www.google.com/maps/search/?api=1&amp;query=Studentenhuis+De+Therminal+Gent" target="_blank" rel="noopener">Open in Google Maps</a></div></section>''',"#56ae33","#1c070c")
-ploeg="".join(f'<li><img src="beeld/{i}.webp" alt="{h(n)}"><div><h3>{h(n)}</h3><p><strong>{h(r)}</strong></p><p>{h(b)}</p><a href="mailto:{m}">{m}</a></div></li>' for i,n,r,b,m in BESTUUR)
+<section class="band plek"><address>{h(t(CONTACT,"straat"))}<br>{h(t(CONTACT,"gemeente"))}</address><div>{alineas(THERMINAL.get("tekst"))}<a class="knop pijl" href="https://www.google.com/maps/search/?api=1&amp;query=Studentenhuis+De+Therminal+Gent" target="_blank" rel="noopener">Open in Google Maps</a></div></section>''',"#56ae33","#1c070c")
+def lid(p):
+    foto,m=beeld(p.get("foto"),900),t(p,"mail")
+    return "<li>"+(f'<img src="{foto}" alt="{h(t(p,"naam"))}">' if foto else "")+f'<div><h3>{h(t(p,"naam"))}</h3><p><strong>{h(t(p,"functie"))}</strong></p><p>{h(t(p,"over"))}</p>'+(f'<a href="mailto:{h(m)}">{h(m)}</a>' if m else "")+"</div></li>"
+ploeg="".join(lid(p) for p in BESTUUR.get("leden") or [])
+statuten=INHOUD/"bestanden"/Path(t(BESTUUR,"statuten") or "geen").name
+if statuten.is_file(): shutil.copy(statuten, SITE/statuten.name)
+else: let_op("het bestand met de statuten ontbreekt")
 KOL=["Jaar","Voorzitter","Vicevoorzitter","Penningmeester","P.R."]
-oud="".join("<tr>"+"".join(f'<td data-l="{KOL[i]}">{h(c,False).replace("-","–") if i==0 else h(c,False)}</td>' for i,c in enumerate(r.split("|")))+"</tr>" for r in OUD.split("\n"))
+oud="".join("<tr>"+"".join(f'<td data-l="{KOL[i]}">{h(t(r,c),False).replace("-","–") if i==0 else h(t(r,c),False)}</td>' for i,c in enumerate(("jaar","voorzitter","vicevoorzitter","penningmeester","pr")))+"</tr>" for r in OUD)
 P["bestuur.html"]=pagina("bestuur.html","Bestuur · Kultureel Konvent","Het bestuur van het Kultureel Konvent, de statuten en alle oud-besturen sinds 2000.",f'''
-<section class="ptop"><h1>Het bestuur</h1><p>Wees niet bezig, wees productief.</p></section>
+<section class="ptop"><h1>Het bestuur</h1><p>{h(t(BESTUUR,"motto"))}</p></section>
 <section class="band"><ul class="ploeg">{ploeg}</ul></section>
 <section class="band doc"><h2>Documenten</h2>
-<div><h3>Statuten</h3><p>Laatst gewijzigd op 25 maart 2026.</p><a class="knop" href="statuten_kultk_2026.pdf" target="_blank">Lees de statuten (pdf)</a></div>
-<div><h3>Verslagen</h3><p>De verslagen van onze vergaderingen vraag je op bij het bestuur.</p><a class="knop" href="mailto:{MAIL}?subject=Verslagen%20Kultureel%20Konvent">Vraag verslagen op</a></div>
-<div><h3>Aansluiten als vereniging</h3><p>Elke studentenvereniging die door de UGent erkend is en waarvan de doelstellingen niet te veel overlappen met die van een ander lid, kan zich kandidaat stellen. De voorwaarden staan in artikel 3 van de statuten.</p></div></section>
+<div><h3>Statuten</h3><p>{h(t(BESTUUR,"statuten_info"))}</p><a class="knop" href="{h(statuten.name)}" target="_blank">Lees de statuten (pdf)</a></div>
+<div><h3>Verslagen</h3><p>{h(t(BESTUUR,"verslagen"))}</p><a class="knop" href="mailto:{MAIL}?subject=Verslagen%20Kultureel%20Konvent">Vraag verslagen op</a></div>
+<div><h3>Aansluiten als vereniging</h3><p>{h(t(BESTUUR,"aansluiten"))}</p></div></section>
 <section class="band oud"><h2>Oud-besturen</h2><table class="stapel"><thead><tr>{"".join(f"<th>{c}</th>" for c in KOL)}</tr></thead><tbody>{oud}</tbody></table>
 <p>De voorzitters van vóór 2000, tot aan de oprichting in 1962, vind je in <a href="{ARCHIEF}" target="_blank" rel="noopener">het archief van de UGent</a>.</p></section>''',"#d42a0a","#ffffff")
 
+EIGEN=[dict(datum=t(e,"datum")[:10],titel=t(e,"titel"),wie=e.get("vereniging") or "kk",soort=e.get("soort") or "podium",uur=t(e,"uur"),plaats=t(e,"plaats"),link=adres(e.get("link"))) for e in lees("evenementen.json") if t(e,"datum") and t(e,"titel") and (not e.get("vereniging") or e["vereniging"] in Z)]
+(SITE/"evenementen.js").write_text("/* Automatisch gemaakt uit inhoud/evenementen.json */\nwindow.EVENEMENTEN="+js(EIGEN)+";\n",encoding="utf-8")
 for f,s in P.items(): (SITE/f).write_text(s,encoding="utf-8")
 
 # ---------- voorbeeld.html: hele site in één bestand, om te tonen of door te sturen ----------
 def uri(p,m): return f"data:{m};base64,"+base64.b64encode(p.read_bytes()).decode()
-from io import BytesIO
 def klein(p):
     try:
         from PIL import Image
@@ -156,18 +222,18 @@ def klein(p):
     except ImportError: return uri(p,"image/webp")
 beeld={"beeld/"+p.name:klein(p) for p in sorted((SITE/"beeld").glob("*.webp"))}
 css=(SITE/"stijl.css").read_text().replace("fonts/familjen.woff2",uri(SITE/"fonts/familjen.woff2","font/woff2"))
-body={f:[re.search(r"<title>(.*?)</title>",s)[1],re.search(r'<body style="(.*?)"',s)[1],re.search(r"(?s)<body[^>]*>(.*?)<script>",s)[1].replace("statuten_kultk_2026.pdf","https://kultureelkonvent.ugent.be/statuten_kultk_2026.pdf")] for f,s in P.items() if f[:-5] not in V or f[:-5] in Z}
+body={f:[re.search(r"<title>(.*?)</title>",s)[1],re.search(r'<body style="(.*?)"',s)[1],re.search(r"(?s)<body[^>]*>(.*?)<script>",s)[1].replace(f'href="{statuten.name}"',f'href="{BASIS}{statuten.name}"')] for f,s in P.items() if f[:-5] not in V or f[:-5] in Z}
 veilig=lambda o: json.dumps(o,ensure_ascii=False).replace("</","<\\/")
-js=(SITE/"site.js").read_text().replace("\nstart();\n","\n")
+script=(SITE/"site.js").read_text().replace("\nstart();\n","\n")
 (ROOT/"voorbeeld.html").write_text(f'''<!DOCTYPE html><html lang="nl-BE"><head><meta charset="utf-8"><title>Kultureel Konvent</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head><body><div id="app"></div>
-<script>window.VERENIGINGEN={veilig(NAMEN)};
+<script>window.VERENIGINGEN={js(NAMEN)};window.KK_BRON="{BASIS}";
 {(SITE/"dsa.js").read_text()}
 {(SITE/"evenementen.js").read_text()}
-{js}
+{script}
 const PAG={veilig(body)},BEELD={veilig(beeld)};
 function ga(doel){{let [f,a]=doel.split('#');f=f||window.nuPag||'index.html';
  if(f!==window.nuPag){{const [t,s,b]=PAG[f];document.title=t;document.body.style.cssText=s;
-  document.getElementById('app').innerHTML=b.replace(/beeld\\/[\\w-]+\\.webp/g,m=>BEELD[m]);window.nuPag=f;start();}}
+  document.getElementById('app').innerHTML=b.replace(/beeld\\/[\\w-]+\\.webp/g,m=>BEELD[m]||m);window.nuPag=f;start();}}
  const e=a&&document.getElementById(a);e?e.scrollIntoView({{behavior:'instant'}}):scrollTo({{top:0,behavior:'instant'}});}}
 document.addEventListener('click',e=>{{const a=e.target.closest('a');if(!a)return;const u=a.getAttribute('href');if(/^(#|[\\w]+\\.html)/.test(u)){{e.preventDefault();try{{history.pushState(u,'')}}catch(_){{}}ga(u)}}}});
 addEventListener('popstate',e=>ga(e.state||'index.html'));ga('index.html');</script></body></html>''',encoding="utf-8")

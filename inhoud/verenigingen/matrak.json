@@ -1,0 +1,84 @@
+{
+  "naam": "MaTRaK",
+  "kort": "MaTRaK",
+  "verborgen": false,
+  "ondertitel": "Studententheater",
+  "categorie": "acteren",
+  "kleur": "limoen",
+  "taal": "nl",
+  "inleiding": "Hét studententheater waar de theatre-kids van Gent samentroepen om toffe dingen te maken.",
+  "tekst": [
+    {
+      "kop": "",
+      "tekst": "Jaarlijks zoeken wij tijdens de zomermaanden bevlogen regisseurs die hun idee in vervulling willen zien gaan. In oktober plannen we twee auditiemomenten waarop de regisseurs hun spelers van dat jaar uitkiezen. Daarna worden de agenda's samengelegd en wordt een wekelijks repetitiemoment vastgelegd. Op het einde van het academiejaar tonen we met trots onze creatie aan vrienden, familie en sympathisanten.\n\nErvaring is bij MaTRaK helemaal niet nodig, het enige wat wij zoeken is bakken enthousiasme en een drang naar spelen. MaTRaK is dan ook veel meer dan toneel: we zijn een familie die elk jaar evolueert en verandert. Het enige wat vaststaat zijn de vriendschappen en de liefde voor theater."
+    },
+    {
+      "kop": "Liever geen jaar engagement?",
+      "tekst": "Geen probleem, we hebben allemaal een slechte break-up doorgemaakt, we hebben allemaal bindingsangst. Als je het meer noncha wilt: kom dan naar onze Vrij Spel-sessies! Dat zijn gratis theatrale workshops waar elke student welkom is om samen met onbekenden een avond te spelen, begeleid door onze bevlogen leden."
+    },
+    {
+      "kop": "Zin om te acteren?",
+      "tekst": "Volg ons op Instagram (@matrakgent) en hou de auditiedata van het aankomende academiejaar in de gaten. Succes!"
+    },
+    {
+      "kop": "Zin om te regisseren?",
+      "tekst": "Stuur ons tijdens de zomer een mail en blaas ons van onze sokken met je idee. Dan plannen we een moment waarop we jouw pitch en het regisseurschap bij MaTRaK bespreken."
+    },
+    {
+      "kop": "Eerst eens kijken?",
+      "tekst": "Dan ben je van harte uitgenodigd om te komen kijken naar een van onze stukken. Kom achteraf gerust hallo zeggen aan een van de spelers of regisseurs en zeg dat je interesse hebt om ons het jaar daarna te vergezellen. De speeldata vind je ook op onze Instagram.\n\nHeb je nog vragen? Twijfels? Haatreacties in caps lock? Stuur een mail of DM ons via Instagram. Welkom bij MaTRaK, welkom bij de leukste groep van Gent, welkom thuis.\n\nGroetjes, het MaTRaK-bestuur"
+    }
+  ],
+  "feiten": [
+    {
+      "wat": "Audities",
+      "info": "Twee momenten in oktober"
+    },
+    {
+      "wat": "Voorstellingen",
+      "info": "Einde van het academiejaar"
+    },
+    {
+      "wat": "Vrij Spel",
+      "info": "Gratis workshops voor elke student"
+    },
+    {
+      "wat": "Ervaring",
+      "info": "Niet nodig"
+    }
+  ],
+  "links": [
+    {
+      "naam": "matrak.gent@gmail.com",
+      "adres": "matrak.gent@gmail.com"
+    },
+    {
+      "naam": "Instagram",
+      "adres": "https://www.instagram.com/matrakgent/"
+    },
+    {
+      "naam": "Facebook",
+      "adres": "https://www.facebook.com/MatrakGent/"
+    }
+  ],
+  "logo": "/fotos/logo-matrak.webp",
+  "fotos": [
+    {
+      "foto": "/fotos/matrak-1.webp",
+      "beschrijving": "Spelers op scène met een protestbord 'Vive de verandering'"
+    },
+    {
+      "foto": "/fotos/matrak-2.webp",
+      "beschrijving": "Spelers met witte plooikragen"
+    },
+    {
+      "foto": "/fotos/matrak-3.webp",
+      "beschrijving": "De cast groet het publiek"
+    },
+    {
+      "foto": "/fotos/matrak-4.webp",
+      "beschrijving": "Vier spelers in blauw licht"
+    }
+  ],
+  "dsa": "matrak"
+}

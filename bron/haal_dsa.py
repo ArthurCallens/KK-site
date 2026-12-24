@@ -7,8 +7,11 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 API = "https://dsa.ugent.be/api/activiteiten"
-# naam bij de DSA -> naam op deze site
-WIE = {"modelstudies":"atelier","gudc":"gudc","guho":"guho","guk":"guk","guso":"guso","matrak":"matrak","paasshowvzw":"paasshow","kultk":"kk"}
+# naam bij de DSA -> naam op deze site, uit het veld "Naam bij de DSA" van elke zichtbare vereniging
+WIE = {"kultk":"kk"}
+for f in sorted((Path(__file__).parent.parent/"inhoud/verenigingen").glob("*.json")):
+    v = json.loads(f.read_text(encoding="utf-8"))
+    if (v.get("dsa") or "").strip() and not v.get("verborgen"): WIE[v["dsa"].strip()] = f.stem
 BRUSSEL = ZoneInfo("Europe/Brussels")
 
 # De eerste regel die past, bepaalt de soort. "weg" komt niet op de site.
@@ -56,7 +59,7 @@ def main():
     if not uit: raise RuntimeError("geen activiteiten gekregen")
     uit.sort(key=lambda e:(e["datum"],e["uur"],e["titel"]))
     d = {"bijgewerkt":nu.strftime("%Y-%m-%d"),"evenementen":uit}
-    site = Path(__file__).parent.parent/"site"
+    site = Path(__file__).parent.parent/"site"; site.mkdir(exist_ok=True)
     tekst = json.dumps(d, ensure_ascii=False, separators=(",",":")).replace('},{','},\n{')
     (site/"dsa.json").write_text(tekst, encoding="utf-8")
     (site/"dsa.js").write_text("/* Automatisch gemaakt door bron/haal_dsa.py: niet zelf aanpassen */\nwindow.DSA="+tekst.replace("<","\\u003c")+";\n", encoding="utf-8")

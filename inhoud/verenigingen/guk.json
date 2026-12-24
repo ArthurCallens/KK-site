@@ -1,0 +1,80 @@
+{
+  "naam": "GUK",
+  "kort": "GUK",
+  "verborgen": false,
+  "ondertitel": "Gents Universitair Koor",
+  "categorie": "zingen",
+  "kleur": "oranje",
+  "taal": "nl",
+  "inleiding": "Een 75-tal (oud-)(doctoraats)studenten van het Gentse hoger onderwijs, van polyfonie tot hedendaags-klassiek.",
+  "tekst": [
+    {
+      "kop": "",
+      "tekst": "Het Gents Universitair Koor werd in 2000 opgericht door enkele studenten die samen op verkenning gingen in de koormuziek. Het koor kwam tot bloei met de aanstelling van Joris Derder als dirigent in 2001. We wagen ons aan een breed repertoire, variërend van polyfonie, over barok en romantische werken, tot 20ste-eeuwse koorwerken, met de nadruk op hedendaags-klassieke en Belgische koormuziek."
+    },
+    {
+      "kop": "Concerten en reizen",
+      "tekst": "Elk semester geven we één of meerdere concerten. Hiervoor repeteren we iedere dinsdagavond in de Therminal. De jaarlijkse buitenlandse concertreizen brachten het GUK al in New York en in half Europa, met als mooie hoogtepunten een optreden in de wonderlijke akoestiek van de San Marcobasiliek in Venetië, en een gouden medaille op het International Youth Music Festival in Bratislava in 2015. In 2022 gingen we met z'n allen naar Turkije, waarbij de helft van de groep ervoor koos om een vierdaags treintraject door Europa af te leggen om in Istanboel te raken. Wat een belevenis!"
+    },
+    {
+      "kop": "Weekends",
+      "tekst": "Elk semester staat er ook een weekend gepland. Dat is in de eerste plaats een repetitieweekend, waar de laatste hand wordt gelegd aan het repertoire. Er is uiteraard ook tijd voor plezier tijdens de ontspannende middagpauzes en traditionele avondactiviteiten. Hechte vriendschappen zijn een garantie als je in het GUK zit. Ze worden versterkt tijdens cafébezoekjes, GUK-cantussen, cocktailparty's …"
+    }
+  ],
+  "feiten": [
+    {
+      "wat": "Repetitie",
+      "info": "Dinsdag 19u45, Trechterzaal"
+    },
+    {
+      "wat": "Dirigent",
+      "info": "Joris Derder"
+    },
+    {
+      "wat": "Leden",
+      "info": "Een 75-tal"
+    },
+    {
+      "wat": "Opgericht",
+      "info": "2000"
+    }
+  ],
+  "links": [
+    {
+      "naam": "gentsuniversitairkoor.be",
+      "adres": "http://gentsuniversitairkoor.be"
+    },
+    {
+      "naam": "Contactformulier",
+      "adres": "http://gentsuniversitairkoor.be/contact/"
+    },
+    {
+      "naam": "Instagram",
+      "adres": "https://www.instagram.com/gentsuniversitairkoor/"
+    },
+    {
+      "naam": "Facebook",
+      "adres": "https://www.facebook.com/gentsuniversitairkoor/"
+    }
+  ],
+  "logo": "/fotos/logo-guk.webp",
+  "fotos": [
+    {
+      "foto": "/fotos/guk-1.webp",
+      "beschrijving": "Zingend koor in paars licht, met pianist"
+    },
+    {
+      "foto": "/fotos/guk-2.webp",
+      "beschrijving": "Koorleden klappen voor de dirigent"
+    },
+    {
+      "foto": "/fotos/guk-3.webp",
+      "beschrijving": "Het koor voor een volle zaal"
+    },
+    {
+      "foto": "/fotos/guk-4.webp",
+      "beschrijving": "Koorleden steken de armen in de lucht op het podium"
+    }
+  ],
+  "dsa": "guk"
+}

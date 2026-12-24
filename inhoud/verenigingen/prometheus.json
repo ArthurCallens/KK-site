@@ -1,0 +1,68 @@
+{
+  "naam": "Prometheus",
+  "kort": "Prometheus",
+  "verborgen": true,
+  "ondertitel": "Creative writing in English",
+  "categorie": "schrijven",
+  "kleur": "pruim",
+  "taal": "en",
+  "inleiding": "A society for students who are interested in creative writing in the English language.",
+  "tekst": [
+    {
+      "kop": "",
+      "tekst": "Amongst others, we organise biweekly writing sessions, lectures with various people in the literary field, and an annual reading marathon.\n\nIf you love writing in English and want to do so in a small and cosy group, Prometheus is a perfect fit for you!"
+    }
+  ],
+  "feiten": [
+    {
+      "wat": "Writing sessions",
+      "info": "Biweekly"
+    },
+    {
+      "wat": "Reading marathon",
+      "info": "Annual"
+    },
+    {
+      "wat": "Language",
+      "info": "English"
+    }
+  ],
+  "links": [
+    {
+      "naam": "prometheusgent@gmail.com",
+      "adres": "prometheusgent@gmail.com"
+    },
+    {
+      "naam": "Instagram",
+      "adres": "https://www.instagram.com/prometheusgent/"
+    },
+    {
+      "naam": "Facebook",
+      "adres": "https://www.facebook.com/PrometheusGent/"
+    },
+    {
+      "naam": "Twitter",
+      "adres": "https://twitter.com/prometheusgent"
+    }
+  ],
+  "logo": "/fotos/logo-prometheus.webp",
+  "fotos": [
+    {
+      "foto": "/fotos/prometheus-1.webp",
+      "beschrijving": "Notebook with handwritten lines in red ink and a pen"
+    },
+    {
+      "foto": "/fotos/prometheus-2.webp",
+      "beschrijving": "Members in a classroom"
+    },
+    {
+      "foto": "/fotos/prometheus-3.webp",
+      "beschrijving": "Members wearing the society's ribbons"
+    },
+    {
+      "foto": "/fotos/prometheus-4.webp",
+      "beschrijving": "Two members at a stand with food"
+    }
+  ],
+  "dsa": "prometheus"
+}

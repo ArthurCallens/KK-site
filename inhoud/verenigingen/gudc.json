@@ -1,0 +1,72 @@
+{
+  "naam": "GUDc",
+  "kort": "GUDc",
+  "verborgen": false,
+  "ondertitel": "Gentse Universitaire Dansclub",
+  "categorie": "dansen",
+  "kleur": "bordeaux",
+  "taal": "nl",
+  "inleiding": "De eerste universitaire dansvereniging in België, met als missie de danssport te promoten onder de Gentse studenten.",
+  "tekst": [
+    {
+      "kop": "",
+      "tekst": "Ons aanbod bestaat uit vier verschillende dansstijlen: Ballroom & Latin, Modern, Urban en Girly."
+    },
+    {
+      "kop": "Workshops met andere verenigingen",
+      "tekst": "We werken sinds academiejaar 2019-2020 ook soms samen met andere verenigingen om voor hun leden speciale dansworkshops te organiseren."
+    },
+    {
+      "kop": "Vragen?",
+      "tekst": "Aarzel zeker niet om ons te contacteren via Facebook, Instagram, mail of postduif. Hopelijk tot in één van onze lessen!"
+    }
+  ],
+  "feiten": [
+    {
+      "wat": "Stijlen",
+      "info": "Ballroom & Latin, Modern, Urban, Girly"
+    },
+    {
+      "wat": "Repetitie",
+      "info": "Donderdag 18u30, Podiumzaal/Trechterzaal"
+    }
+  ],
+  "links": [
+    {
+      "naam": "gudc.be",
+      "adres": "http://gudc.be"
+    },
+    {
+      "naam": "info@gudc.be",
+      "adres": "info@gudc.be"
+    },
+    {
+      "naam": "Instagram",
+      "adres": "https://www.instagram.com/gudc_/"
+    },
+    {
+      "naam": "Facebook",
+      "adres": "https://www.facebook.com/GentseUniversitaireDansclub/"
+    }
+  ],
+  "logo": "/fotos/logo-gudc.webp",
+  "fotos": [
+    {
+      "foto": "/fotos/gudc-1.webp",
+      "beschrijving": "Danseressen in een spiegelzaal tijdens een les modern"
+    },
+    {
+      "foto": "/fotos/gudc-2.webp",
+      "beschrijving": "Danspaar onder gouden GUDC-ballonnen"
+    },
+    {
+      "foto": "/fotos/gudc-3.webp",
+      "beschrijving": "Groep tijdens een urban-les"
+    },
+    {
+      "foto": "/fotos/gudc-4.webp",
+      "beschrijving": "Danspaar van bovenaf gezien"
+    }
+  ],
+  "dsa": "gudc"
+}

@@ -1,0 +1,64 @@
+{
+  "naam": "Studentenfanfare Ghendt",
+  "kort": "Fanfare",
+  "verborgen": true,
+  "ondertitel": "Studentenfanfare en studentenclub",
+  "categorie": "spelen",
+  "kleur": "geel",
+  "taal": "nl",
+  "inleiding": "De enige studentenclub binnen het Kultureel Konvent.",
+  "tekst": [
+    {
+      "kop": "",
+      "tekst": "De hoofdbezigheid van de studentenfanfare is het opluisteren van allerlei festiviteiten, gaande van cantussen tot galabals tot zelfs voetbalwedstrijden.\n\nNaast al dat optreden amuseren de leden van Studentenfanfare Ghendt zich al eens bij het drinken van menig pils in hun stamcafé De Salamander of, zoals dat hoort bij een studentenclub, op hun eigen cantussen. Muzikanten die eigenlijk wel wat meer willen dan enkel achter een pupiter zitten en die graag écht plezier maken, vinden hier zeker hun goesting."
+    }
+  ],
+  "feiten": [
+    {
+      "wat": "Speelt op",
+      "info": "Cantussen, galabals, voetbalwedstrijden"
+    },
+    {
+      "wat": "Stamcafé",
+      "info": "De Salamander"
+    }
+  ],
+  "links": [
+    {
+      "naam": "sfghendt.be",
+      "adres": "http://www.sfghendt.be"
+    },
+    {
+      "naam": "info@sfghendt.be",
+      "adres": "info@sfghendt.be"
+    },
+    {
+      "naam": "Instagram",
+      "adres": "https://www.instagram.com/studentenfanfare_ghendt"
+    },
+    {
+      "naam": "Facebook",
+      "adres": "https://www.facebook.com/StudentenfanfareGhendt/"
+    }
+  ],
+  "logo": "/fotos/logo-fanfare.webp",
+  "fotos": [
+    {
+      "foto": "/fotos/fanfare-1.webp",
+      "beschrijving": "Blazers in witte jassen spelen in een kiosk"
+    },
+    {
+      "foto": "/fotos/fanfare-2.webp",
+      "beschrijving": "Drie blazers op straat"
+    },
+    {
+      "foto": "/fotos/fanfare-3.webp",
+      "beschrijving": "Uitgelaten fanfarelid met sombrero"
+    },
+    {
+      "foto": "/fotos/fanfare-4.webp",
+      "beschrijving": "De fanfare met vlaggen op en voor een kasteelmuur"
+    }
+  ],
+  "dsa": ""
+}

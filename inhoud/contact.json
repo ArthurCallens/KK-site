@@ -1,0 +1,62 @@
+{
+  "mail": "kultureelkonvent@gmail.com",
+  "straat": "Hoveniersberg 24",
+  "gemeente": "9000 Gent",
+  "iban": "BE12 7330 1036 5892",
+  "bic": "KRED BE B",
+  "instagram": "https://www.instagram.com/kultureelkonvent/",
+  "facebook": "https://www.facebook.com/KultureelKonvent/",
+  "konventen": [
+    {
+      "naam": "Faculteiten Konvent",
+      "adres": "http://student.ugent.be/konventen/fk.php"
+    },
+    {
+      "naam": "Home Konvent",
+      "adres": "http://www.homekonvent.be"
+    },
+    {
+      "naam": "Internationaal Konvent",
+      "adres": "https://internationaalkonv.wixsite.com/internationalkonvent"
+    },
+    {
+      "naam": "Politiek en Filosofisch Konvent",
+      "adres": "https://pfk.ugent.be/"
+    },
+    {
+      "naam": "Senioren Konvent",
+      "adres": "https://www.skghendt.be/index/"
+    },
+    {
+      "naam": "Werkgroepen en Verenigingen Konvent",
+      "adres": "https://wvk.ugent.be/"
+    }
+  ],
+  "gent": [
+    {
+      "naam": "Universiteit Gent",
+      "adres": "http://www.ugent.be"
+    },
+    {
+      "naam": "Dienst Studentenactiviteiten",
+      "adres": "http://dsa.ugent.be"
+    },
+    {
+      "naam": "Gentse Studentenraad",
+      "adres": "https://gentsestudentenraad.be"
+    },
+    {
+      "naam": "Schamper",
+      "adres": "http://www.schamper.ugent.be"
+    },
+    {
+      "naam": "Urgent.fm",
+      "adres": "http://urgent.fm/"
+    },
+    {
+      "naam": "Stad Gent",
+      "adres": "https://stad.gent"
+    }
+  ],
+  "testversie": true
+}

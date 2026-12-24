@@ -1,0 +1,84 @@
+{
+  "naam": "GUHO",
+  "kort": "GUHO",
+  "verborgen": false,
+  "ondertitel": "Gents Universitair Harmonie Orkest",
+  "categorie": "spelen",
+  "kleur": "groen",
+  "taal": "nl",
+  "inleiding": "Een 70-tal muzikanten die hun studies maar al te graag combineren met fantastisch gezellige, soms knotsgekke repetities op maandagavond.",
+  "tekst": [
+    {
+      "kop": "",
+      "tekst": "We noteren augustus 2009. Tussen pot en pint, chocolade(melk) en koffie, wordt een nieuwe culturele studentenvereniging geboren: het Gents Universitair Harmonie Orkest, ofwel GUHO! In aanvulling op de andere culturele verenigingen wil het GUHO een platform bieden aan muzikanten die een blaasinstrument of slagwerk spelen."
+    },
+    {
+      "kop": "Wat is een harmonie?",
+      "tekst": "Een harmonieorkest of kortweg harmonie onderscheidt zich van een symfonisch orkest of fanfare door z'n bezetting en bijgevolg het repertoire. Koperblazers, houtblazers én slagwerkers zijn bij ons van harte welkom. Door de verscheidenheid aan instrumenten kunnen we een groot scala aan nuances verklanken. Onze enthousiaste dirigent, Dimitri Bracke, gidst ons door zowel originele werken uit het harmonierepertoire als moderne bewerkingen. Van groots 'lawijt' tot intimiteit … en hilariteit!"
+    },
+    {
+      "kop": "Een semester bij GUHO",
+      "tekst": "Naast de wekelijkse repetities zijn er de super repetitieweekends (één per semester) en de kers-op-de-taartconcerten (minstens één per semester). Tussendoor trekken we samen op zwier en zorgt het bestuur voor talrijke activiteiten, ter bevordering van de vriendschap én de muziek."
+    },
+    {
+      "kop": "Kom eens piepen",
+      "tekst": "Ben je net als ons besmet door het beste virus ter wereld, het muziekvirus? Neem dan gauw een kijkje op onze website én kom langs op de kennismakingsrepetities."
+    }
+  ],
+  "feiten": [
+    {
+      "wat": "Repetitie",
+      "info": "Maandag 20u00, Trechterzaal"
+    },
+    {
+      "wat": "Dirigent",
+      "info": "Dimitri Bracke"
+    },
+    {
+      "wat": "Muzikanten",
+      "info": "Een 70-tal"
+    },
+    {
+      "wat": "Opgericht",
+      "info": "Augustus 2009"
+    }
+  ],
+  "links": [
+    {
+      "naam": "guho.be",
+      "adres": "http://www.guho.be"
+    },
+    {
+      "naam": "info@guho.be",
+      "adres": "info@guho.be"
+    },
+    {
+      "naam": "Instagram",
+      "adres": "https://www.instagram.com/guho.gent/"
+    },
+    {
+      "naam": "Facebook",
+      "adres": "https://www.facebook.com/GUHO.be/"
+    }
+  ],
+  "logo": "/fotos/logo-guho.webp",
+  "fotos": [
+    {
+      "foto": "/fotos/guho-1.webp",
+      "beschrijving": "Rij trompettisten van GUHO tijdens een concert"
+    },
+    {
+      "foto": "/fotos/guho-2.webp",
+      "beschrijving": "GUHO op het concertpodium"
+    },
+    {
+      "foto": "/fotos/guho-3.webp",
+      "beschrijving": "Het voltallige orkest met instrumenten, van bovenaf"
+    },
+    {
+      "foto": "/fotos/guho-4.webp",
+      "beschrijving": "GUHO-leden op een verkleedavond"
+    }
+  ],
+  "dsa": "guho"
+}

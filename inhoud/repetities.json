@@ -1,0 +1,26 @@
+[
+  {
+    "dag": "Maandag",
+    "uur": "20u00",
+    "vereniging": "guho",
+    "zaal": "Trechterzaal"
+  },
+  {
+    "dag": "Dinsdag",
+    "uur": "19u45",
+    "vereniging": "guk",
+    "zaal": "Trechterzaal"
+  },
+  {
+    "dag": "Woensdag",
+    "uur": "19u30",
+    "vereniging": "guso",
+    "zaal": "Trechterzaal"
+  },
+  {
+    "dag": "Donderdag",
+    "uur": "18u30",
+    "vereniging": "gudc",
+    "zaal": "Podiumzaal/Trechterzaal"
+  }
+]

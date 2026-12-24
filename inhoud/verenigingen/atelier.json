@@ -1,0 +1,80 @@
+{
+  "naam": "Atelier Modelstudies",
+  "kort": "Atelier",
+  "verborgen": false,
+  "ondertitel": "Beeldende kunsten",
+  "categorie": "tekenen",
+  "kleur": "geel",
+  "taal": "nl",
+  "inleiding": "Teken en schilder naar levend naaktmodel, zeven avondlessen lang.",
+  "tekst": [
+    {
+      "kop": "",
+      "tekst": "Je kiest één vaste avond: maandag, dinsdag, woensdag of donderdag, telkens van 19u tot 22u. In iedere les wordt een andere kunstenaar en diens techniek bestudeerd, telkens met andere materialen. Je leert omgaan met een breed spectrum aan technieken, materialen en thema's uit de beeldende kunst, met voldoende ruimte voor eigen interpretatie en experiment naargelang je persoonlijke ervaring en expertise."
+    },
+    {
+      "kop": "Voor wie",
+      "tekst": "Kersverse nieuweling of atelier-ancien, beginner of gevorderde, of iets tussenin: iedereen is welkom en krijgt begeleiding op maat van onze professionele kunstdocenten."
+    },
+    {
+      "kop": "Wanneer",
+      "tekst": "De lessen worden twee keer per academiejaar georganiseerd. Elk semester vindt er een lessenreeks plaats, gedurende zeven opeenvolgende weken."
+    },
+    {
+      "kop": "Prijs en materiaal",
+      "tekst": "Een reeks kost €79 voor UGent-studenten en €99 voor anderen. Alle materiaal is inbegrepen, van houtskool tot olieverf en van canvas tot schort. Inschrijven doe je via de website van het atelier."
+    }
+  ],
+  "feiten": [
+    {
+      "wat": "Lessen",
+      "info": "Ma, di, wo of do, 19u tot 22u"
+    },
+    {
+      "wat": "Reeks",
+      "info": "7 weken, elk semester"
+    },
+    {
+      "wat": "Prijs",
+      "info": "€79 (UGent), €99 (anderen)"
+    },
+    {
+      "wat": "Plaats",
+      "info": "KASK & Conservatorium, Louis Pasteurlaan 2, Gent"
+    }
+  ],
+  "links": [
+    {
+      "naam": "Website en inschrijven",
+      "adres": "https://ateliermodelstudie.wixsite.com/ateliermodelstudies"
+    },
+    {
+      "naam": "modelstudies@student.ugent.be",
+      "adres": "modelstudies@student.ugent.be"
+    },
+    {
+      "naam": "Instagram",
+      "adres": "https://www.instagram.com/atelier_modelstudies/"
+    },
+    {
+      "naam": "Facebook",
+      "adres": "https://www.facebook.com/groups/39628739425/"
+    }
+  ],
+  "logo": "/fotos/logo-atelier.webp",
+  "fotos": [
+    {
+      "foto": "/fotos/atelier-1.webp",
+      "beschrijving": "Vier studenten tekenen staand aan werktafels, met modelstudies aan de muur"
+    },
+    {
+      "foto": "/fotos/atelier-2.webp",
+      "beschrijving": "Lijntekening van een liggende figuur"
+    },
+    {
+      "foto": "/fotos/atelier-3.webp",
+      "beschrijving": "Pasteltekening van een liggende figuur in geel en blauw"
+    }
+  ],
+  "dsa": "modelstudies"
+}

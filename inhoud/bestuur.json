@@ -1,0 +1,37 @@
+{
+  "motto": "Wees niet bezig, wees productief.",
+  "leden": [
+    {
+      "naam": "Arthur Callens",
+      "functie": "Voorzitter",
+      "over": "Bariton bij het Gents Universitair Koor. Tweede master engineering physics aan de Universiteit Gent.",
+      "mail": "arthur.callens@ugent.be",
+      "foto": "/fotos/arthur.webp"
+    },
+    {
+      "naam": "Hannes Vanluchene",
+      "functie": "Vicevoorzitter",
+      "over": "Bas bij het Gents Universitair Koor. Master electromechanical engineering aan de Universiteit Gent.",
+      "mail": "hannes.vanluchene@ugent.be",
+      "foto": "/fotos/hannes.webp"
+    },
+    {
+      "naam": "Yana Vantorre",
+      "functie": "Penningmeester",
+      "over": "Hoorn bij het Gents Universitair Harmonie Orkest. Educatieve master gezondheidswetenschappen aan de UGent.",
+      "mail": "yana.vantorre@ugent.be",
+      "foto": "/fotos/yana.webp"
+    },
+    {
+      "naam": "Brechje Schoenmaekers",
+      "functie": "P.R. & activiteiten",
+      "over": "Violist bij het Gents Universitair Symfonisch Orkest. Masterstudent japanologie.",
+      "mail": "brechje.schoenmaekers@ugent.be",
+      "foto": "/fotos/brechje.webp"
+    }
+  ],
+  "statuten": "/bestanden/statuten_kultk_2026.pdf",
+  "statuten_info": "Laatst gewijzigd op 25 maart 2026.",
+  "verslagen": "De verslagen van onze vergaderingen vraag je op bij het bestuur.",
+  "aansluiten": "Elke studentenvereniging die door de UGent erkend is en waarvan de doelstellingen niet te veel overlappen met die van een ander lid, kan zich kandidaat stellen. De voorwaarden staan in artikel 3 van de statuten."
+}

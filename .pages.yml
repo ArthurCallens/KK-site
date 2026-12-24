@@ -1,0 +1,225 @@
+# Beschrijft het beheerscherm op app.pagescms.org. Uitleg: https://pagescms.org/docs/configuration/
+media:
+  - name: fotos
+    label: Foto's
+    input: inhoud/fotos
+    output: /fotos
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 15MB
+  - name: bestanden
+    label: Documenten
+    input: inhoud/bestanden
+    output: /bestanden
+    extensions: [pdf]
+    rename: safe
+
+settings:
+  commit:
+    templates:
+      create: "Toegevoegd: {filename}"
+      update: "Aangepast: {filename}"
+      delete: "Verwijderd: {filename}"
+      rename: "Hernoemd: {oldFilename} naar {newFilename}"
+
+components:
+  link:
+    type: object
+    fields:
+      - { name: naam, label: Tekst van de link, type: string, required: true }
+      - { name: adres, label: Webadres of e-mailadres, type: string, required: true }
+
+content:
+  - name: verenigingen
+    label: Verenigingen
+    type: collection
+    path: inhoud/verenigingen
+    format: json
+    filename: "{fields.kort}.json"
+    create: { label: Nieuwe vereniging }
+    operations: { rename: false }
+    view:
+      fields: [naam, ondertitel, verborgen]
+      primary: naam
+      sort: [naam]
+      default: { sort: naam, order: asc }
+    fields:
+      - { name: naam, label: Naam, type: string, required: true }
+      - { name: kort, label: Korte naam, type: string, required: true, description: "Voor de kalender, bijvoorbeeld GUK. Bij een nieuwe vereniging wordt dit ook het webadres." }
+      - { name: verborgen, label: Verbergen, type: boolean, description: "De vereniging verdwijnt van de site, maar de teksten blijven bewaard." }
+      - { name: ondertitel, label: Ondertitel, type: string }
+      - name: categorie
+        label: Waar heb je zin in?
+        type: select
+        required: true
+        options: { values: [spelen, zingen, dansen, acteren, schrijven, tekenen] }
+      - name: kleur
+        label: Kleur
+        type: select
+        required: true
+        options: { values: [geel, bordeaux, groen, oranje, rood, limoen, baksteen, pruim] }
+      - name: taal
+        label: Taal van de tekst
+        type: select
+        default: nl
+        options: { values: [{ value: nl, label: Nederlands }, { value: en, label: Engels }] }
+      - { name: inleiding, label: Inleiding, type: text, description: "Eén of twee zinnen, groot bovenaan." }
+      - name: tekst
+        label: Tekst
+        type: object
+        list: { collapsible: { summary: "{fields.kop}" } }
+        fields:
+          - { name: kop, label: Tussentitel (mag leeg), type: string }
+          - { name: tekst, label: Tekst, type: text, required: true, description: "Laat een lege regel voor een nieuwe alinea." }
+      - name: feiten
+        label: In het kort
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.wat}: {fields.info}" } }
+        fields:
+          - { name: wat, label: Wat, type: string, required: true }
+          - { name: info, label: Info, type: string, required: true }
+      - name: links
+        label: Contact en links
+        component: link
+        list: { collapsible: { collapsed: true, summary: "{fields.naam}" } }
+      - { name: logo, label: Logo, type: image, options: { media: fotos } }
+      - name: fotos
+        label: Foto's
+        description: "De eerste foto staat groot bovenaan en op de homepage. Neem er liefst vier, liggend."
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.beschrijving}" } }
+        fields:
+          - { name: foto, label: Foto, type: image, required: true, options: { media: fotos } }
+          - { name: beschrijving, label: Wat zie je?, type: string, description: "Voor wie de foto niet kan zien." }
+      - { name: dsa, label: Naam bij de DSA, type: string, description: "Zo komen de activiteiten in de kalender. Je vindt de naam in het webadres van hun pagina op dsa.ugent.be/verenigingen, na 'details/'." }
+
+  - name: evenementen
+    label: Extra evenementen
+    type: file
+    path: inhoud/evenementen.json
+    list: true
+    operations: { delete: false }
+    fields:
+      - { name: titel, label: Titel, type: string, required: true, description: "Alleen voor wat niet in de DSA-kalender staat, anders verschijnt het dubbel." }
+      - { name: datum, label: Datum, type: date, required: true }
+      - { name: uur, label: Uur, type: string, description: "Bijvoorbeeld 20u00" }
+      - { name: plaats, label: Plaats, type: string }
+      - name: vereniging
+        label: Vereniging (leeg = het Konvent zelf)
+        type: reference
+        options: { collection: verenigingen, value: "{basename}", label: "{fields.naam}", search: fields.naam }
+      - name: soort
+        label: Soort
+        type: select
+        default: podium
+        options:
+          values:
+            - { value: podium, label: Concert of voorstelling }
+            - { value: kennis, label: Auditie of proefles }
+            - { value: repetitie, label: Repetitie of les }
+            - { value: leden, label: Ledenactiviteit }
+      - { name: link, label: Link, type: string }
+
+  - name: bestuur
+    label: Bestuur
+    type: file
+    path: inhoud/bestuur.json
+    operations: { delete: false }
+    fields:
+      - { name: motto, label: Motto, type: string }
+      - name: leden
+        label: Bestuursleden
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.functie}: {fields.naam}" } }
+        fields:
+          - { name: naam, label: Naam, type: string, required: true }
+          - { name: functie, label: Functie, type: string, required: true }
+          - { name: over, label: Over, type: text }
+          - { name: mail, label: E-mail, type: string }
+          - { name: foto, label: Foto, type: image, options: { media: fotos } }
+      - { name: statuten, label: Statuten (pdf), type: file, options: { media: bestanden } }
+      - { name: statuten_info, label: Info bij de statuten, type: string }
+      - { name: verslagen, label: Verslagen, type: text }
+      - { name: aansluiten, label: Aansluiten als vereniging, type: text }
+
+  - name: oud-besturen
+    label: Oud-besturen
+    type: file
+    path: inhoud/oud-besturen.json
+    list: true
+    operations: { delete: false }
+    fields:
+      - name: jaar
+        label: Academiejaar
+        type: string
+        required: true
+        pattern: { regex: "^[0-9]{4}-[0-9]{4}$", message: "Schrijf het als 2026-2027" }
+      - { name: voorzitter, label: Voorzitter, type: string, required: true }
+      - { name: vicevoorzitter, label: Vicevoorzitter, type: string }
+      - { name: penningmeester, label: Penningmeester, type: string }
+      - { name: pr, label: P.R., type: string }
+
+  - name: repetities
+    label: Wekelijkse repetities
+    type: file
+    path: inhoud/repetities.json
+    list: true
+    operations: { delete: false }
+    fields:
+      - name: dag
+        label: Dag
+        type: select
+        required: true
+        options: { values: [Maandag, Dinsdag, Woensdag, Donderdag, Vrijdag, Zaterdag, Zondag] }
+      - { name: uur, label: Uur, type: string, required: true, description: "Bijvoorbeeld 19u30" }
+      - name: vereniging
+        label: Vereniging
+        type: reference
+        required: true
+        options: { collection: verenigingen, value: "{basename}", label: "{fields.naam}", search: fields.naam }
+      - { name: zaal, label: Zaal, type: string }
+
+  - name: home
+    label: Homepage
+    type: file
+    path: inhoud/home.json
+    operations: { delete: false }
+    fields:
+      - { name: titel, label: Grote titel, type: string, required: true }
+      - { name: inleiding, label: Inleiding, type: text, description: "{aantal} wordt vanzelf het aantal verenigingen." }
+      - name: logofotos
+        label: Foto's in het logo
+        description: "Precies vier: linksboven, rechtsboven, linksonder, rechtsonder. Liefst staande foto's met een gezicht of actie in het midden."
+        type: image
+        options: { media: fotos, multiple: { max: 4 } }
+      - { name: keuze, label: Titel boven de verenigingen, type: string }
+      - { name: repetities, label: Titel boven de repetities, type: string }
+      - { name: over_titel, label: Titel over het Konvent, type: string }
+      - { name: over_tekst, label: Tekst over het Konvent, type: text }
+      - { name: over_foto, label: Foto bij die tekst, type: image, options: { media: fotos } }
+
+  - name: therminal
+    label: De Therminal
+    type: file
+    path: inhoud/therminal.json
+    operations: { delete: false }
+    fields:
+      - { name: inleiding, label: Inleiding, type: text }
+      - { name: tekst, label: Tekst, type: text }
+
+  - name: contact
+    label: Contact en instellingen
+    type: file
+    path: inhoud/contact.json
+    operations: { delete: false }
+    fields:
+      - { name: mail, label: E-mail, type: string, required: true }
+      - { name: straat, label: Straat en nummer, type: string }
+      - { name: gemeente, label: Postcode en gemeente, type: string }
+      - { name: iban, label: Rekeningnummer, type: string }
+      - { name: bic, label: BIC, type: string }
+      - { name: instagram, label: Instagram, type: string }
+      - { name: facebook, label: Facebook, type: string }
+      - { name: konventen, label: Andere konventen, component: link, list: { collapsible: { collapsed: true, summary: "{fields.naam}" } } }
+      - { name: gent, label: Links in Gent, component: link, list: { collapsible: { collapsed: true, summary: "{fields.naam}" } } }
+      - { name: testversie, label: Testversie, type: boolean, description: "Aan: Google wordt gevraagd de site niet te tonen. Zet dit uit bij de lancering." }
