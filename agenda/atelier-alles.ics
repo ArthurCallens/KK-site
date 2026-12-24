@@ -1,0 +1,300 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kultureel Konvent//Agenda//NL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Atelier Modelstudies
+X-WR-TIMEZONE:Europe/Brussels
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:83996@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261012T170000Z
+DTEND:20261012T200000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83968@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261013T170000Z
+DTEND:20261013T200000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83969@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261014T170000Z
+DTEND:20261014T200000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83970@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261015T170000Z
+DTEND:20261015T200000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83971@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261019T170000Z
+DTEND:20261019T200000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83972@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261020T170000Z
+DTEND:20261020T200000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83973@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261021T170000Z
+DTEND:20261021T200000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83974@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261022T170000Z
+DTEND:20261022T200000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83975@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261026T180000Z
+DTEND:20261026T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83976@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261027T180000Z
+DTEND:20261027T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83977@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261028T180000Z
+DTEND:20261028T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83978@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261029T180000Z
+DTEND:20261029T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83979@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261102T180000Z
+DTEND:20261102T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83980@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261103T180000Z
+DTEND:20261103T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83981@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261104T180000Z
+DTEND:20261104T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83982@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261105T180000Z
+DTEND:20261105T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83983@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261109T180000Z
+DTEND:20261109T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83984@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261110T180000Z
+DTEND:20261110T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83985@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261111T180000Z
+DTEND:20261111T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83986@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261112T180000Z
+DTEND:20261112T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83987@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261116T180000Z
+DTEND:20261116T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83988@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261117T180000Z
+DTEND:20261117T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83989@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261118T180000Z
+DTEND:20261118T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83990@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261119T180000Z
+DTEND:20261119T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83991@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261123T180000Z
+DTEND:20261123T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83992@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261124T180000Z
+DTEND:20261124T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83993@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261125T180000Z
+DTEND:20261125T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83994@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261126T180000Z
+DTEND:20261126T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+BEGIN:VEVENT
+UID:83995@kultureelkonvent
+DTSTAMP:20261224T000000Z
+DTSTART:20261130T180000Z
+DTEND:20261130T210000Z
+SUMMARY:Atelier: Tekenles
+DESCRIPTION:Atelier Modelstudies
+LOCATION:KASK & Conservatorium
+URL:https://ateliermodelstudie.wixsite.com/ateliermodelstudies
+END:VEVENT
+END:VCALENDAR
