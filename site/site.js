@@ -58,8 +58,8 @@ function agenda(){
   if(oud&&voorbij.length){oud.hidden=false;oud.querySelector('div').replaceChildren(...voorbij.slice(0,12).map(e=>rij(e,true)))}
   kalender(alles,vandaag);
 }
-// repetities staan standaard uit
-let kalMaand='', kalSoort=new Set(['podium','kennis','leden']), kalWie='';
+// alle soorten staan standaard aan
+let kalMaand='', kalSoort=new Set(Object.keys(SOORTEN)), kalWie='';
 function kalender(alles,vandaag){
   const k=document.getElementById('kalender'); if(!k||!alles.length) return;
   k.hidden=false;
