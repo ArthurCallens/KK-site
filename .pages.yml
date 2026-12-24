@@ -49,7 +49,7 @@ content:
       - { name: verborgen, label: Verbergen, type: boolean, description: "De vereniging verdwijnt van de site, maar de teksten blijven bewaard." }
       - { name: ondertitel, label: Ondertitel, type: string }
       - name: categorie
-        label: Waar heb je zin in?
+        label: "Waar heb je zin in?"
         type: select
         required: true
         options: { values: [spelen, zingen, dansen, acteren, schrijven, tekenen] }
@@ -90,7 +90,30 @@ content:
         list: { collapsible: { collapsed: true, summary: "{fields.beschrijving}" } }
         fields:
           - { name: foto, label: Foto, type: image, required: true, options: { media: fotos } }
-          - { name: beschrijving, label: Wat zie je?, type: string, description: "Voor wie de foto niet kan zien." }
+          - { name: beschrijving, label: "Wat zie je?", type: string, description: "Voor wie de foto niet kan zien." }
+          - { name: beschrijving_en, label: "Wat zie je? (Engels)", type: string }
+      - name: en
+        label: Engelse versie
+        description: "Wat je hier leeg laat, verschijnt op de Engelse site in het Nederlands."
+        type: object
+        collapsible: { collapsed: true, summary: Engelse versie }
+        fields:
+          - { name: ondertitel, label: Ondertitel, type: string }
+          - { name: inleiding, label: Inleiding, type: text }
+          - name: tekst
+            label: Tekst
+            type: object
+            list: { collapsible: { summary: "{fields.kop}" } }
+            fields:
+              - { name: kop, label: Tussentitel (mag leeg), type: string }
+              - { name: tekst, label: Tekst, type: text, required: true }
+          - name: feiten
+            label: In het kort
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.wat}: {fields.info}" } }
+            fields:
+              - { name: wat, label: Wat, type: string, required: true }
+              - { name: info, label: Info, type: string, required: true }
       - { name: dsa, label: Naam bij de DSA, type: string, description: "Zo komen de activiteiten in de kalender. Je vindt de naam in het webadres van hun pagina op dsa.ugent.be/verenigingen, na 'details/'." }
 
   - name: evenementen
@@ -135,12 +158,24 @@ content:
           - { name: naam, label: Naam, type: string, required: true }
           - { name: functie, label: Functie, type: string, required: true }
           - { name: over, label: Over, type: text }
+          - { name: functie_en, label: Functie (Engels), type: string }
+          - { name: over_en, label: Over (Engels), type: text }
           - { name: mail, label: E-mail, type: string }
           - { name: foto, label: Foto, type: image, options: { media: fotos } }
       - { name: statuten, label: Statuten (pdf), type: file, options: { media: bestanden } }
       - { name: statuten_info, label: Info bij de statuten, type: string }
       - { name: verslagen, label: Verslagen, type: text }
       - { name: aansluiten, label: Aansluiten als vereniging, type: text }
+      - name: en
+        label: Engelse versie
+        description: "Wat je hier leeg laat, verschijnt op de Engelse site in het Nederlands."
+        type: object
+        collapsible: { collapsed: true, summary: Engelse versie }
+        fields:
+          - { name: motto, label: Motto, type: string }
+          - { name: statuten_info, label: Info bij de statuten, type: string }
+          - { name: verslagen, label: Verslagen, type: text }
+          - { name: aansluiten, label: Aansluiten als vereniging, type: text }
 
   - name: oud-besturen
     label: Oud-besturen
@@ -199,6 +234,20 @@ content:
       - { name: over_titel, label: Titel over het Konvent, type: string }
       - { name: over_tekst, label: Tekst over het Konvent, type: text }
       - { name: over_foto, label: Foto bij die tekst, type: image, options: { media: fotos } }
+      - name: en
+        label: Engelse versie
+        description: "Wat je hier leeg laat, verschijnt op de Engelse site in het Nederlands."
+        type: object
+        collapsible: { collapsed: true, summary: Engelse versie }
+        fields:
+          - { name: titel, label: Grote titel, type: string }
+          - { name: inleiding, label: Inleiding, type: text, description: "{aantal} wordt vanzelf het aantal verenigingen." }
+          - { name: keuze, label: Titel boven de verenigingen, type: string }
+          - { name: repetities, label: Titel boven de repetities, type: string }
+          - { name: proef_titel, label: Titel boven audities en proeflessen, type: string }
+          - { name: proef_tekst, label: Tekst bij audities en proeflessen, type: text }
+          - { name: over_titel, label: Titel over het Konvent, type: string }
+          - { name: over_tekst, label: Tekst over het Konvent, type: text }
 
   - name: therminal
     label: De Therminal
@@ -208,6 +257,14 @@ content:
     fields:
       - { name: inleiding, label: Inleiding, type: text }
       - { name: tekst, label: Tekst, type: text }
+      - name: en
+        label: Engelse versie
+        description: "Wat je hier leeg laat, verschijnt op de Engelse site in het Nederlands."
+        type: object
+        collapsible: { collapsed: true, summary: Engelse versie }
+        fields:
+          - { name: inleiding, label: Inleiding, type: text }
+          - { name: tekst, label: Tekst, type: text }
 
   - name: contact
     label: Contact en instellingen

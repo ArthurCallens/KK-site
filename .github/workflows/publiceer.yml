@@ -20,6 +20,8 @@ jobs:
           git fetch --depth 1 origin gh-pages
           mkdir -p site
           for f in dsa.js dsa.json; do git show FETCH_HEAD:$f > site/$f || rm -f site/$f; done
+          # het domein uit Settings, Pages, Custom domain staat op gh-pages in het bestand CNAME
+          echo "DOMEIN=$(git show FETCH_HEAD:CNAME 2>/dev/null | tr -cd 'A-Za-z0-9.-')" >> "$GITHUB_ENV"
           python3 bron/haal_dsa.py || echo "::warning::De DSA-kalender kon niet opgehaald worden, de vorige gegevens blijven staan"
       - name: Bouw de pagina's
         run: |
@@ -29,7 +31,7 @@ jobs:
         run: |
           git fetch origin gh-pages:gh-pages
           git worktree add ../pages gh-pages
-          rsync -a --delete --exclude .git site/ ../pages/
+          rsync -a --delete --exclude .git --exclude CNAME site/ ../pages/
           cd ../pages
           touch .nojekyll
           git config user.name "github-actions[bot]"

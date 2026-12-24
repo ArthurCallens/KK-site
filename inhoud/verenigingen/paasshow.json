@@ -49,20 +49,56 @@
   "fotos": [
     {
       "foto": "/fotos/paasshow-1.webp",
-      "beschrijving": "Dansact met lift op het podium"
+      "beschrijving": "Dansact met lift op het podium",
+      "beschrijving_en": "Dance act with a lift on stage"
     },
     {
       "foto": "/fotos/paasshow-2.webp",
-      "beschrijving": "Acrobaten in blauw tegenlicht"
+      "beschrijving": "Acrobaten in blauw tegenlicht",
+      "beschrijving_en": "Acrobats in blue backlight"
     },
     {
       "foto": "/fotos/paasshow-3.webp",
-      "beschrijving": "Zangers in avondkledij op een rij"
+      "beschrijving": "Zangers in avondkledij op een rij",
+      "beschrijving_en": "Singers in evening wear in a row"
     },
     {
       "foto": "/fotos/paasshow-4.webp",
-      "beschrijving": "Scène met rode mantels en live orkest"
+      "beschrijving": "Scène met rode mantels en live orkest",
+      "beschrijving_en": "Scene with red cloaks and a live orchestra"
     }
   ],
-  "dsa": "paasshowvzw"
+  "dsa": "paasshowvzw",
+  "en": {
+    "ondertitel": "Show by the third-year medical students",
+    "inleiding": "A sparkling mix of comedy, music and theatre, with a wink at student life and the medical world.",
+    "tekst": [
+      {
+        "kop": "",
+        "tekst": "In the weeks beforehand, enthusiastic medical students work together on sketches, songs and dance acts, full of creativity and self-mockery. Every edition of the yearly show has its own theme, which comes back in an original way in the set, costumes and direction."
+      },
+      {
+        "kop": "On stage or behind the scenes",
+        "tekst": "Whether you are a seasoned show veteran, a curious first-year or simply want to laugh at the misery of medicine: everyone is welcome, on stage and off. The Paasshow makes room for talent, fun and togetherness, and is the highlight of the second semester. A tradition you do not want to miss!"
+      }
+    ],
+    "feiten": [
+      {
+        "wat": "When",
+        "info": "Every year, second semester"
+      },
+      {
+        "wat": "Location",
+        "info": "Capitole Gent"
+      },
+      {
+        "wat": "By",
+        "info": "UGent medical students"
+      },
+      {
+        "wat": "On stage",
+        "info": "Sketches, songs and dance"
+      }
+    ]
+  }
 }

@@ -65,20 +65,64 @@
   "fotos": [
     {
       "foto": "/fotos/guho-1.webp",
-      "beschrijving": "Rij trompettisten van GUHO tijdens een concert"
+      "beschrijving": "Rij trompettisten van GUHO tijdens een concert",
+      "beschrijving_en": "Row of GUHO trumpet players during a concert"
     },
     {
       "foto": "/fotos/guho-2.webp",
-      "beschrijving": "GUHO op het concertpodium"
+      "beschrijving": "GUHO op het concertpodium",
+      "beschrijving_en": "GUHO on the concert stage"
     },
     {
       "foto": "/fotos/guho-3.webp",
-      "beschrijving": "Het voltallige orkest met instrumenten, van bovenaf"
+      "beschrijving": "Het voltallige orkest met instrumenten, van bovenaf",
+      "beschrijving_en": "The full orchestra with instruments, seen from above"
     },
     {
       "foto": "/fotos/guho-4.webp",
-      "beschrijving": "GUHO-leden op een verkleedavond"
+      "beschrijving": "GUHO-leden op een verkleedavond",
+      "beschrijving_en": "GUHO members at a fancy dress evening"
     }
   ],
-  "dsa": "guho"
+  "dsa": "guho",
+  "en": {
+    "ondertitel": "Ghent University Concert Band",
+    "inleiding": "Around 70 musicians who love to combine their studies with wonderfully friendly, sometimes completely crazy rehearsals on Monday evenings.",
+    "tekst": [
+      {
+        "kop": "",
+        "tekst": "It is August 2009. Between beers, chocolate (milk) and coffee, a new cultural student society is born: the Gents Universitair Harmonie Orkest, or GUHO! Alongside the other cultural societies, GUHO wants to offer a home to musicians who play a wind instrument or percussion."
+      },
+      {
+        "kop": "What is a concert band?",
+        "tekst": "A concert band differs from a symphony orchestra or a brass band in its instruments, and so in its repertoire. Brass, woodwind and percussion players are all very welcome. That variety of instruments gives us a wide range of colours. Our enthusiastic conductor, Dimitri Bracke, guides us through original works for concert band as well as modern arrangements. From a glorious racket to intimacy … and hilarity!"
+      },
+      {
+        "kop": "A semester at GUHO",
+        "tekst": "Besides the weekly rehearsals there are the super rehearsal weekends (one per semester) and the concerts that top it all off (at least one per semester). In between we go out together, and the board organises plenty of activities for the good of the friendship and the music."
+      },
+      {
+        "kop": "Come and have a look",
+        "tekst": "Have you, like us, caught the best virus in the world, the music virus? Then take a look at our website and come along to the introductory rehearsals."
+      }
+    ],
+    "feiten": [
+      {
+        "wat": "Rehearsal",
+        "info": "Monday 20:00, Trechterzaal"
+      },
+      {
+        "wat": "Conductor",
+        "info": "Dimitri Bracke"
+      },
+      {
+        "wat": "Musicians",
+        "info": "Around 70"
+      },
+      {
+        "wat": "Founded",
+        "info": "August 2009"
+      }
+    ]
+  }
 }

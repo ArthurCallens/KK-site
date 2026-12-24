@@ -11,7 +11,7 @@
 1. **Oud-besturen**: voeg het vorige bestuur toe.
 2. **Bestuur**: vul de nieuwe namen, functies, teksten en foto's in.
 3. **Wekelijkse repetities**: vraag de verenigingen naar hun uren en zalen.
-4. **Verenigingen**: laat elke vereniging haar eigen pagina nalezen.
+4. **Verenigingen**: laat elke vereniging haar eigen pagina nalezen, ook de Engelse.
 5. **Contact en instellingen**: kijk het mailadres en het rekeningnummer na.
 6. Zijn de statuten gewijzigd, laad dan bij **Bestuur** de nieuwe pdf op.
 7. Wijs wie P.R. doet op de story-maker (zie [LEESMIJ.md](LEESMIJ.md)).

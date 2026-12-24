@@ -53,20 +53,52 @@
   "fotos": [
     {
       "foto": "/fotos/guso-1.webp",
-      "beschrijving": "GUSO speelt onder leiding van de dirigent"
+      "beschrijving": "GUSO speelt onder leiding van de dirigent",
+      "beschrijving_en": "GUSO playing under its conductor"
     },
     {
       "foto": "/fotos/guso-2.webp",
-      "beschrijving": "Viool op tafel tijdens een repetitie"
+      "beschrijving": "Viool op tafel tijdens een repetitie",
+      "beschrijving_en": "Violin on a table during a rehearsal"
     },
     {
       "foto": "/fotos/guso-3.webp",
-      "beschrijving": "GUSO op het podium van een theaterzaal"
+      "beschrijving": "GUSO op het podium van een theaterzaal",
+      "beschrijving_en": "GUSO on the stage of a theatre"
     },
     {
       "foto": "/fotos/guso-4.webp",
-      "beschrijving": "Blazers van GUSO in zwart-wit"
+      "beschrijving": "Blazers van GUSO in zwart-wit",
+      "beschrijving_en": "GUSO wind players in black and white"
     }
   ],
-  "dsa": "guso"
+  "dsa": "guso",
+  "en": {
+    "ondertitel": "Ghent University Symphony Orchestra",
+    "inleiding": "A lively student symphony orchestra, run entirely by and for students.",
+    "tekst": [
+      {
+        "kop": "",
+        "tekst": "Besides making music together, GUSO stands for a great atmosphere, a lot of friends and inspiring music camps. Next to the rehearsals there are plenty of other activities during the semester, such as pizza dates, crazy fancy dress rehearsals and cocktail evenings. And to crown all that hard work, there are several concerts every year!"
+      },
+      {
+        "kop": "Music camps",
+        "tekst": "Every semester the whole orchestra goes away on a music camp. The autumn camp is in Belgium, the spring camp is traditionally abroad. GUSO has already been to Budapest, Tuscany, Hamburg and sunny Valencia, among others."
+      }
+    ],
+    "feiten": [
+      {
+        "wat": "Rehearsal",
+        "info": "Wednesday 19:30, Trechterzaal"
+      },
+      {
+        "wat": "Music camps",
+        "info": "Autumn in Belgium, spring abroad"
+      },
+      {
+        "wat": "Concerts",
+        "info": "Several a year"
+      }
+    ]
+  }
 }

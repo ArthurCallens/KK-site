@@ -65,20 +65,68 @@
   "fotos": [
     {
       "foto": "/fotos/matrak-1.webp",
-      "beschrijving": "Spelers op scène met een protestbord 'Vive de verandering'"
+      "beschrijving": "Spelers op scène met een protestbord 'Vive de verandering'",
+      "beschrijving_en": "Actors on stage with a protest sign reading 'Vive de verandering'"
     },
     {
       "foto": "/fotos/matrak-2.webp",
-      "beschrijving": "Spelers met witte plooikragen"
+      "beschrijving": "Spelers met witte plooikragen",
+      "beschrijving_en": "Actors wearing white ruffs"
     },
     {
       "foto": "/fotos/matrak-3.webp",
-      "beschrijving": "De cast groet het publiek"
+      "beschrijving": "De cast groet het publiek",
+      "beschrijving_en": "The cast taking a bow"
     },
     {
       "foto": "/fotos/matrak-4.webp",
-      "beschrijving": "Vier spelers in blauw licht"
+      "beschrijving": "Vier spelers in blauw licht",
+      "beschrijving_en": "Four actors in blue light"
     }
   ],
-  "dsa": "matrak"
+  "dsa": "matrak",
+  "en": {
+    "ondertitel": "Student theatre",
+    "inleiding": "The student theatre where the theatre kids of Ghent gather to make cool things.",
+    "tekst": [
+      {
+        "kop": "",
+        "tekst": "Every summer we look for passionate directors who want to see their idea come to life. In October we hold two auditions where the directors choose their actors for that year. After that everyone compares diaries and a weekly rehearsal is fixed. At the end of the academic year we proudly show our creation to friends, family and supporters.\n\nYou need no experience at all at MaTRaK. All we look for is heaps of enthusiasm and an urge to act. MaTRaK is also much more than theatre: we are a family that evolves and changes every year. The only constants are the friendships and the love of theatre."
+      },
+      {
+        "kop": "Rather not commit for a year?",
+        "tekst": "No problem, we have all been through a bad break-up, we all have commitment issues. If you prefer to keep it casual, come to our Vrij Spel (free play) sessions! These are free theatre workshops where every student is welcome to spend an evening acting with strangers, guided by our passionate members."
+      },
+      {
+        "kop": "Want to act?",
+        "tekst": "Follow us on Instagram (@matrakgent) and keep an eye on the audition dates for the coming academic year. Good luck!"
+      },
+      {
+        "kop": "Want to direct?",
+        "tekst": "Send us an e-mail during the summer and blow our socks off with your idea. We will then plan a moment to discuss your pitch and directing at MaTRaK."
+      },
+      {
+        "kop": "Have a look first?",
+        "tekst": "Then you are warmly invited to come and see one of our plays. Feel free to say hello to one of the actors or directors afterwards, and tell them you would like to join us the year after. You will find the dates on our Instagram too.\n\nStill have questions? Doubts? Hate comments in caps lock? Send an e-mail or DM us on Instagram. Welcome to MaTRaK, welcome to the nicest bunch in Ghent, welcome home.\n\nLove, the MaTRaK board"
+      }
+    ],
+    "feiten": [
+      {
+        "wat": "Auditions",
+        "info": "Two in October"
+      },
+      {
+        "wat": "Performances",
+        "info": "End of the academic year"
+      },
+      {
+        "wat": "Vrij Spel",
+        "info": "Free workshops for every student"
+      },
+      {
+        "wat": "Experience",
+        "info": "Not needed"
+      }
+    ]
+  }
 }

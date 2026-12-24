@@ -61,20 +61,60 @@
   "fotos": [
     {
       "foto": "/fotos/guk-1.webp",
-      "beschrijving": "Zingend koor in paars licht, met pianist"
+      "beschrijving": "Zingend koor in paars licht, met pianist",
+      "beschrijving_en": "Choir singing in purple light, with a pianist"
     },
     {
       "foto": "/fotos/guk-2.webp",
-      "beschrijving": "Koorleden klappen voor de dirigent"
+      "beschrijving": "Koorleden klappen voor de dirigent",
+      "beschrijving_en": "Choir members applauding the conductor"
     },
     {
       "foto": "/fotos/guk-3.webp",
-      "beschrijving": "Het koor voor een volle zaal"
+      "beschrijving": "Het koor voor een volle zaal",
+      "beschrijving_en": "The choir in front of a full house"
     },
     {
       "foto": "/fotos/guk-4.webp",
-      "beschrijving": "Koorleden steken de armen in de lucht op het podium"
+      "beschrijving": "Koorleden steken de armen in de lucht op het podium",
+      "beschrijving_en": "Choir members raising their arms on stage"
     }
   ],
-  "dsa": "guk"
+  "dsa": "guk",
+  "en": {
+    "ondertitel": "Ghent University Choir",
+    "inleiding": "Around 75 students, PhD students and alumni from higher education in Ghent, singing everything from polyphony to contemporary classical.",
+    "tekst": [
+      {
+        "kop": "",
+        "tekst": "The Gents Universitair Koor was founded in 2000 by a few students who set out to explore choral music together. The choir blossomed when Joris Derder became its conductor in 2001. We take on a broad repertoire, from polyphony through baroque and romantic works to 20th-century choral pieces, with an emphasis on contemporary classical and Belgian choral music."
+      },
+      {
+        "kop": "Concerts and tours",
+        "tekst": "Every semester we give one or more concerts. We rehearse for them every Tuesday evening in De Therminal. The yearly concert tours have already taken GUK to New York and half of Europe. Highlights include a performance in the wondrous acoustics of St Mark’s Basilica in Venice, and a gold medal at the International Youth Music Festival in Bratislava in 2015. In 2022 we all went to Turkey, and half of the group chose to spend four days on trains across Europe to reach Istanbul. What an adventure!"
+      },
+      {
+        "kop": "Weekends",
+        "tekst": "There is also a weekend every semester. It is first of all a rehearsal weekend, where we put the finishing touches to the repertoire. Of course there is time for fun too, during the relaxing lunch breaks and the traditional evening activities. Close friendships are guaranteed at GUK. They grow stronger over drinks, at GUK cantuses, cocktail parties …"
+      }
+    ],
+    "feiten": [
+      {
+        "wat": "Rehearsal",
+        "info": "Tuesday 19:45, Trechterzaal"
+      },
+      {
+        "wat": "Conductor",
+        "info": "Joris Derder"
+      },
+      {
+        "wat": "Members",
+        "info": "Around 75"
+      },
+      {
+        "wat": "Founded",
+        "info": "2000"
+      }
+    ]
+  }
 }

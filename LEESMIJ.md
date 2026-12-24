@@ -19,6 +19,20 @@ Deze repo is openbaar: zet er geen documenten of foto's in die niet iedereen mag
 - **Zet het in je agenda**: bezoekers abonneren zich op de Agenda-pagina of bij een vereniging. Verandert het adres van de site, dan moeten zij zich opnieuw abonneren. Maak er dus pas reclame voor als het adres vaststaat.
 - **Vooruitkijken**: zet `?vandaag=2027-09-20` achter het adres om de homepage, agenda of story-maker te zien zoals op die dag.
 
+## Engelse versie
+
+Elke pagina bestaat ook in het Engels, onder `/en/`. In het beheerscherm staat bij Verenigingen, Homepage, Bestuur en De Therminal onderaan een blok "Engelse versie". Pas je een Nederlandse tekst aan, pas dan ook dat blok aan. Vaste woorden zoals menu en knoppen staan in `bron/bouw.py` en `bron/vast/site.js`, telkens als `T("Nederlands","English")`.
+
+## Een ander webadres instellen
+
+1. **GitHub**: Settings, Pages, Custom domain. Vul het adres in en klik op Save. Doe dit eerst. Vanaf dan stuurt het oude github.io-adres door, dus zorg dat stap 2 meteen kan volgen.
+2. **Domeinbeheerder**: laat het adres naar GitHub verwijzen. Voor een subdomein zoals `kultureelkonvent.ugent.be` is dat een CNAME naar `<eigenaar van de repo>.github.io`, zonder de naam van de repo. Voor een `ugent.be`-adres vraag je dit aan de DSA.
+3. Wacht tot GitHub "DNS check successful" toont (tot 24 uur) en vink Enforce HTTPS aan.
+4. Draai onder Actions "Publiceer site" met Run workflow. De links in de site gebruiken dan het nieuwe adres.
+5. Zet in het beheerscherm bij Contact en instellingen "Testversie" uit, zodat Google de site mag tonen.
+
+Verhuis de repo eerst als hij naar een andere eigenaar moet: het adres in stap 2 hangt daarvan af.
+
 ## Er loopt iets mis
 
 - **Mijn wijziging staat niet online.** Kijk op GitHub onder Actions. Een rood kruisje betekent dat de bouw gestopt is; de vorige versie blijft dan gewoon online. Klik erop voor de foutmelding.

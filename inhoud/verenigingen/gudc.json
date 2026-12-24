@@ -53,20 +53,52 @@
   "fotos": [
     {
       "foto": "/fotos/gudc-1.webp",
-      "beschrijving": "Danseressen in een spiegelzaal tijdens een les modern"
+      "beschrijving": "Danseressen in een spiegelzaal tijdens een les modern",
+      "beschrijving_en": "Dancers in a mirrored studio during a modern class"
     },
     {
       "foto": "/fotos/gudc-2.webp",
-      "beschrijving": "Danspaar onder gouden GUDC-ballonnen"
+      "beschrijving": "Danspaar onder gouden GUDC-ballonnen",
+      "beschrijving_en": "Dancing couple under golden GUDC balloons"
     },
     {
       "foto": "/fotos/gudc-3.webp",
-      "beschrijving": "Groep tijdens een urban-les"
+      "beschrijving": "Groep tijdens een urban-les",
+      "beschrijving_en": "Group during an urban class"
     },
     {
       "foto": "/fotos/gudc-4.webp",
-      "beschrijving": "Danspaar van bovenaf gezien"
+      "beschrijving": "Danspaar van bovenaf gezien",
+      "beschrijving_en": "Dancing couple seen from above"
     }
   ],
-  "dsa": "gudc"
+  "dsa": "gudc",
+  "en": {
+    "ondertitel": "Ghent University Dance Club",
+    "inleiding": "The first university dance society in Belgium, on a mission to promote dance among students in Ghent.",
+    "tekst": [
+      {
+        "kop": "",
+        "tekst": "We offer four different dance styles: Ballroom & Latin, Modern, Urban and Girly."
+      },
+      {
+        "kop": "Workshops with other societies",
+        "tekst": "Since the academic year 2019-2020 we also sometimes team up with other societies to organise special dance workshops for their members."
+      },
+      {
+        "kop": "Questions?",
+        "tekst": "Do not hesitate to contact us via Facebook, Instagram, e-mail or carrier pigeon. We hope to see you in one of our classes!"
+      }
+    ],
+    "feiten": [
+      {
+        "wat": "Styles",
+        "info": "Ballroom & Latin, Modern, Urban, Girly"
+      },
+      {
+        "wat": "Rehearsal",
+        "info": "Thursday 18:30, Podiumzaal/Trechterzaal"
+      }
+    ]
+  }
 }

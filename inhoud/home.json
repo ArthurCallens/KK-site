@@ -13,5 +13,15 @@
   "proef_tekst": "Audities, proeflessen en open repetities waar je welkom bent.",
   "over_titel": "Kunst in al haar vormen",
   "over_tekst": "Het Konvent brengt studenten in contact met kunst in al haar vormen en uitingen, en geeft hen de gelegenheid zich ook op cultureel of artistiek gebied te ontplooien.\n\nDaarnaast behartigen we de belangen van de culturele studentenverenigingen en organiseren we gemeenschappelijke activiteiten voor onze leden.",
-  "over_foto": "/fotos/omslag.webp"
+  "over_foto": "/fotos/omslag.webp",
+  "en": {
+    "titel": "Culture for and by students",
+    "inleiding": "The Kultureel Konvent is the umbrella organisation of the cultural societies at Ghent University. {aantal} societies, since 1962.",
+    "keuze": "What do you feel like doing?",
+    "repetities": "Four evenings a week of music and dance",
+    "proef_titel": "Come and try it",
+    "proef_tekst": "Auditions, trial classes and open rehearsals where you are welcome.",
+    "over_titel": "Art in all its forms",
+    "over_tekst": "The Konvent brings students into contact with art in all its forms, and gives them the chance to develop their cultural and artistic side too.\n\nWe also look after the interests of the cultural student societies and organise joint activities for our members."
+  }
 }

@@ -6,32 +6,46 @@
       "functie": "Voorzitter",
       "over": "Bariton bij het Gents Universitair Koor. Tweede master engineering physics aan de Universiteit Gent.",
       "mail": "arthur.callens@ugent.be",
-      "foto": "/fotos/arthur.webp"
+      "foto": "/fotos/arthur.webp",
+      "functie_en": "President",
+      "over_en": "Baritone in the Gents Universitair Koor. Second-year master’s student in engineering physics at Ghent University."
     },
     {
       "naam": "Hannes Vanluchene",
       "functie": "Vicevoorzitter",
       "over": "Bas bij het Gents Universitair Koor. Master electromechanical engineering aan de Universiteit Gent.",
       "mail": "hannes.vanluchene@ugent.be",
-      "foto": "/fotos/hannes.webp"
+      "foto": "/fotos/hannes.webp",
+      "functie_en": "Vice-president",
+      "over_en": "Bass in the Gents Universitair Koor. Master’s student in electromechanical engineering at Ghent University."
     },
     {
       "naam": "Yana Vantorre",
       "functie": "Penningmeester",
       "over": "Hoorn bij het Gents Universitair Harmonie Orkest. Educatieve master gezondheidswetenschappen aan de UGent.",
       "mail": "yana.vantorre@ugent.be",
-      "foto": "/fotos/yana.webp"
+      "foto": "/fotos/yana.webp",
+      "functie_en": "Treasurer",
+      "over_en": "French horn in the Gents Universitair Harmonie Orkest. Studying for the educational master in health sciences at UGent."
     },
     {
       "naam": "Brechje Schoenmaekers",
       "functie": "P.R. & activiteiten",
       "over": "Violist bij het Gents Universitair Symfonisch Orkest. Masterstudent japanologie.",
       "mail": "brechje.schoenmaekers@ugent.be",
-      "foto": "/fotos/brechje.webp"
+      "foto": "/fotos/brechje.webp",
+      "functie_en": "PR & activities",
+      "over_en": "Violinist in the Gents Universitair Symfonisch Orkest. Master’s student in Japanese studies."
     }
   ],
   "statuten": "/bestanden/statuten_kultk_2026.pdf",
   "statuten_info": "Laatst gewijzigd op 25 maart 2026.",
   "verslagen": "De verslagen van onze vergaderingen vraag je op bij het bestuur.",
-  "aansluiten": "Elke studentenvereniging die door de UGent erkend is en waarvan de doelstellingen niet te veel overlappen met die van een ander lid, kan zich kandidaat stellen. De voorwaarden staan in artikel 3 van de statuten."
+  "aansluiten": "Elke studentenvereniging die door de UGent erkend is en waarvan de doelstellingen niet te veel overlappen met die van een ander lid, kan zich kandidaat stellen. De voorwaarden staan in artikel 3 van de statuten.",
+  "en": {
+    "motto": "Don’t be busy, be productive.",
+    "statuten_info": "Last changed on 25 March 2026. In Dutch.",
+    "verslagen": "You can ask the board for the minutes of our meetings. They are in Dutch.",
+    "aansluiten": "Every student society that is recognised by UGent, and whose aims do not overlap too much with those of another member, can apply. The conditions are in article 3 of the statutes."
+  }
 }

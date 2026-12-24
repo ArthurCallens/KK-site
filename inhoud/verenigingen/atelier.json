@@ -65,16 +65,59 @@
   "fotos": [
     {
       "foto": "/fotos/atelier-1.webp",
-      "beschrijving": "Vier studenten tekenen staand aan werktafels, met modelstudies aan de muur"
+      "beschrijving": "Vier studenten tekenen staand aan werktafels, met modelstudies aan de muur",
+      "beschrijving_en": "Four students drawing at work tables, with figure studies on the wall"
     },
     {
       "foto": "/fotos/atelier-2.webp",
-      "beschrijving": "Lijntekening van een liggende figuur"
+      "beschrijving": "Lijntekening van een liggende figuur",
+      "beschrijving_en": "Line drawing of a reclining figure"
     },
     {
       "foto": "/fotos/atelier-3.webp",
-      "beschrijving": "Pasteltekening van een liggende figuur in geel en blauw"
+      "beschrijving": "Pasteltekening van een liggende figuur in geel en blauw",
+      "beschrijving_en": "Pastel drawing of a reclining figure in yellow and blue"
     }
   ],
-  "dsa": "modelstudies"
+  "dsa": "modelstudies",
+  "en": {
+    "ondertitel": "Visual arts",
+    "inleiding": "Draw and paint from a live nude model, seven evenings in a row.",
+    "tekst": [
+      {
+        "kop": "",
+        "tekst": "You choose one fixed evening: Monday, Tuesday, Wednesday or Thursday, always from 19:00 to 22:00. Each class looks at a different artist and their technique, every time with different materials. You learn to work with a broad range of techniques, materials and themes from the visual arts, with plenty of room for your own interpretation and experiments, depending on your experience."
+      },
+      {
+        "kop": "Who is it for?",
+        "tekst": "Brand new or an atelier veteran, beginner, advanced or somewhere in between: everyone is welcome and gets guidance from our professional art teachers that suits their level."
+      },
+      {
+        "kop": "When",
+        "tekst": "The classes run twice per academic year. Each semester there is one series, over seven consecutive weeks."
+      },
+      {
+        "kop": "Price and materials",
+        "tekst": "A series costs €79 for UGent students and €99 for others. All materials are included, from charcoal to oil paint and from canvas to apron. You register on the website of the atelier."
+      }
+    ],
+    "feiten": [
+      {
+        "wat": "Classes",
+        "info": "Mon, Tue, Wed or Thu, 19:00 to 22:00"
+      },
+      {
+        "wat": "Series",
+        "info": "7 weeks, every semester"
+      },
+      {
+        "wat": "Price",
+        "info": "€79 (UGent), €99 (others)"
+      },
+      {
+        "wat": "Location",
+        "info": "KASK & Conservatorium, Louis Pasteurlaan 2, Ghent"
+      }
+    ]
+  }
 }
