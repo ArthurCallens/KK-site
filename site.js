@@ -24,7 +24,7 @@ function start(){
 
 // ---------- agenda: DSA-gegevens (dsa.js) plus eigen evenementen (evenementen.js) ----------
 const SOORTEN={podium:'Concerten en voorstellingen',kennis:'Audities en proeflessen',repetitie:'Repetities en lessen',leden:'Ledenactiviteiten'};
-const KORT={atelier:'Atelier',gudc:'GUDc',guho:'GUHO',guk:'GUK',guso:'GUSO',matrak:'MaTRaK',paasshow:'Paasshow',kk:'KK'};
+const KORT=Object.fromEntries(Object.entries(window.VERENIGINGEN||{}).map(([k,v])=>[k,v.kort]));
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
 const maak=(t,o={},...k)=>{const e=document.createElement(t);for(const [a,b] of Object.entries(o))a in e?e[a]=b:e.setAttribute(a,b);e.append(...k);return e};
 const nl=(d,o)=>new Date(d+'T12:00').toLocaleDateString('nl-BE',o);
@@ -32,7 +32,7 @@ const naam=w=>(window.VERENIGINGEN||{})[w]?.naam||w;
 const webLink=u=>/^https?:\/\//.test(u||'');
 function alleEvenementen(){
   return [...((window.DSA||{}).evenementen||[]),...(window.EVENEMENTEN||[])]
-    .map(e=>({soort:'podium',uur:'',plaats:'',link:'',...e})).sort((a,b)=>(a.datum+a.uur).localeCompare(b.datum+b.uur));
+    .map(e=>({soort:'podium',uur:'',plaats:'',link:'',...e})).filter(e=>KORT[e.wie]).sort((a,b)=>(a.datum+a.uur).localeCompare(b.datum+b.uur));
 }
 // laatste dag van een evenement; wat vóór 6 uur 's ochtends eindigt, telt bij de avond ervoor
 function einde(e){
@@ -72,7 +72,7 @@ function kalender(alles,vandaag){
   const item=e=>{
     const kort=KORT[e.wie]||e.wie, b=maak('span',{className:'it '+e.soort},punt());
     b.style.setProperty('--w',(window.VERENIGINGEN[e.wie]||{}).bg); b.style.setProperty('--f',(window.VERENIGINGEN[e.wie]||{}).fg);
-    const t=e.titel.replace(new RegExp('^'+kort+'[ -]|( '+kort+')$','i'),'');
+    const t=e.titel.replace(new RegExp('^'+kort.replace(/\W/g,'\\$&')+'[ -]| '+kort.replace(/\W/g,'\\$&')+'$','i'),'');
     b.append(maak('span',{},maak('b',{textContent:kort}),' '+t[0].toUpperCase()+t.slice(1))); return b};
   function dagOpen(d,lijst){
     const g=document.getElementById('dag');
@@ -119,7 +119,7 @@ function kalender(alles,vandaag){
 }
 start();
 // Staat de site niet op GitHub, haal dan daar de versie van vannacht op. Lukt dat niet, dan blijft dsa.js gelden.
-if(!location.hostname.endsWith('github.io'))
-  fetch('https://arthurcallens.github.io/KK-site/dsa.json').then(r=>r.ok?r.json():null).then(d=>{
+if(window.KK_BRON&&!location.hostname.endsWith('github.io'))
+  fetch(window.KK_BRON+'dsa.json').then(r=>r.ok?r.json():null).then(d=>{
     if(d&&Array.isArray(d.evenementen)&&d.evenementen.length&&d.bijgewerkt>((window.DSA||{}).bijgewerkt||'')){window.DSA=d;agenda()}
   }).catch(()=>{});
