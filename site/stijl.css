@@ -77,6 +77,37 @@ clip-path:polygon(0 var(--l),100% var(--r),100% calc(100% - var(--l)),0 calc(100
 .voorbij .ev{padding:12px 0;border-width:1px}.voorbij .ev time{font-size:clamp(28px,3.4vw,46px)}.voorbij .ev h3{font-size:22px}
 .meer{margin-top:32px}
 
+/* kalender */
+.kal{padding-bottom:0}
+.kal header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.kal header div{display:flex;gap:8px;flex:none}
+.vorige,.volgende{width:52px;height:52px;border:0;background:var(--ink);cursor:pointer;display:grid;place-items:center}
+.vorige::after,.volgende::after{content:"";width:13px;height:16px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}.vorige::after{rotate:180deg}
+.vorige:hover,.volgende:hover{background:var(--bordeaux)}.vorige:disabled,.volgende:disabled{opacity:.25;cursor:default;background:var(--ink)}
+.filter{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:18px}.filter+.filter{margin-top:0;margin-bottom:24px}
+.filter button{font:500 17px/1.2 Familjen,sans-serif;color:#2a0b12a6;background:none;border:0;padding:0;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:line-through}
+.filter.wie button{text-decoration:none}
+.filter [aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline 3px var(--rood);text-underline-offset:.4em}
+.filter.wie [aria-pressed=true]{text-decoration:underline 3px var(--rood)}
+.punt{flex:none;width:10px;height:12px;background:var(--w);clip-path:polygon(0 0,100% 50%,0 100%)}
+.week-kop,.dagen{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.week-kop span{padding:8px 0;font-weight:600;font-size:15px}
+.dagen{border-top:2px solid var(--ink)}
+.dagen li{border-bottom:1px solid #2a0b1240;border-right:1px solid #2a0b1240;min-height:128px}.dagen li:nth-child(7n){border-right:0}
+.dagen button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;width:100%;height:100%;padding:8px;cursor:pointer}
+.dagen button:hover{background:#2a0b120f}.dagen button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.niets{padding:8px;color:#2a0b12a6}.nr{font-weight:700;font-size:19px;line-height:1.2;align-self:start}.wd{display:none}
+.vandaag .nr{background:var(--rood);color:#fff;padding:2px 9px;margin:-2px 0 0 -4px}
+.it{display:flex;gap:6px;align-items:baseline;font-size:14px;line-height:1.25;overflow-wrap:anywhere}.it .punt{height:10px;width:8px}
+.it.podium{background:var(--w);color:var(--f);padding:6px 8px}.it.podium .punt{display:none}.it.podium b{display:block}
+.rest{font-size:14px;font-weight:600;text-decoration:underline}
+.geen{padding:20px 0}
+dialog{border:0;padding:clamp(24px,4vw,44px);width:min(620px,calc(100vw - 32px));max-height:86vh;overflow:auto;color:var(--ink);background:#fff}dialog::backdrop{background:#2a0b12b3}
+dialog h2{font-size:clamp(28px,4vw,44px);margin:4px 0 18px}dialog h2::first-letter{text-transform:uppercase}dialog article{border-top:2px solid var(--ink);padding:14px 0}dialog h3{font-size:22px;margin-bottom:6px}dialog p a{display:inline-block;padding:8px 12px 4px 0}
+.sluit{float:right;font:600 16px Familjen,sans-serif;background:none;border:2px solid var(--ink);color:inherit;min-height:44px;padding:0 14px;cursor:pointer}
+.maand::first-letter{text-transform:uppercase}
+@media(min-width:761px){.veel .it:nth-of-type(n+5){display:none}}
+
 /* over */
 .over{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--ink);color:#fff}
 .over img{width:100%;height:100%;min-height:340px;object-fit:cover;clip-path:polygon(0 0,100% 0,calc(100% - var(--plooi)*1.6) 100%,0 100%)}
@@ -148,6 +179,9 @@ footer small{display:block;margin-top:56px;font-size:14px}
 .strook{grid-template-columns:1fr 1fr}.strook img{height:42vw;margin-bottom:-22px}.strook{padding-bottom:0}.strook img:last-child:nth-child(odd){grid-column:1/-1;height:62vw}
 .ploeg{grid-template-columns:1fr 1fr}.ploeg div{padding-right:14px}.ploeg p,.ploeg a{font-size:15px;overflow-wrap:anywhere;hyphens:auto}.ploeg h3{font-size:21px}
 .ev{grid-template-columns:78px minmax(0,1fr);row-gap:4px}.ev>a{grid-column:2;justify-self:start}
+/* kalender wordt een daglijst */
+.week-kop,.dagen .niets,.dagen .buiten,.rest{display:none}.dagen{display:block}.dagen li{min-height:0;border-right:0}
+.dagen button{padding:14px 0;gap:6px}.wd{display:inline}.nr::first-letter{text-transform:uppercase}.it{font-size:16px}
 footer>div{grid-template-columns:1fr 1fr}footer>div>:first-child{grid-column:1/-1}
 .stapel thead{display:none}.stapel tr{display:block;padding:14px 0;border-bottom:1px solid #2a0b1233}.stapel td{display:block;border:0;padding:1px 0}.stapel td:empty{display:none}.stapel td:first-child{font-size:20px}.stapel td:not(:first-child)::before{content:attr(data-l) ": "}
 }

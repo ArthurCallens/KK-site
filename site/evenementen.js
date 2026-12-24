@@ -1,11 +1,9 @@
-/* AGENDA — dit is het enige bestand dat je hoeft aan te passen voor een nieuw evenement.
-   Kopieer een regel, pas ze aan, bewaar, upload. Voorbije data schuiven vanzelf naar "Voorbij".
-   datum: jaar-maand-dag   ·   uur, plaats en link mogen leeg blijven ("")                      */
+/* EIGEN EVENEMENTEN — bovenop wat automatisch van de DSA komt (dsa.js, niet zelf aanpassen).
+   Staat iets al in de DSA-kalender, zet het dan hier niet nog eens.
+   Kopieer het voorbeeld, haal de // weg, pas aan, bewaar en upload.
+   datum: jaar-maand-dag · uur, plaats en link mogen leeg blijven ("")
+   wie:   atelier, gudc, guho, guk, guso, matrak, paasshow of kk (het Konvent zelf)
+   soort: podium (concert, voorstelling), kennis (auditie, proefles), repetitie of leden          */
 window.EVENEMENTEN = [
-  { datum: "2026-12-04", titel: "GUSO Concert", wie: "guso", uur: "", plaats: "", link: "http://guso.be" },
-  { datum: "2026-12-06", titel: "GUK Concert",  wie: "guk",  uur: "", plaats: "", link: "http://gentsuniversitairkoor.be" },
-  { datum: "2026-12-07", titel: "GUK Concert",  wie: "guk",  uur: "", plaats: "", link: "http://gentsuniversitairkoor.be" },
-  { datum: "2026-12-08", titel: "GUSO Concert", wie: "guso", uur: "", plaats: "", link: "http://guso.be" },
-  { datum: "2026-12-12", titel: "GUHO Concert", wie: "guho", uur: "", plaats: "", link: "https://www.guho.be/concerten/" },
-  { datum: "2026-12-13", titel: "GUHO Concert", wie: "guho", uur: "", plaats: "", link: "https://www.guho.be/concerten/" },
+  // { datum: "2027-03-01", titel: "Kwis van het Konvent", wie: "kk", soort: "podium", uur: "20u00", plaats: "Therminal", link: "" },
 ];

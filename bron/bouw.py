@@ -45,9 +45,10 @@ NAV=[("index.html#verenigingen","Verenigingen"),("evenementen.html","Agenda"),("
 def ext(u): return "" if u.startswith("mailto") else ' target="_blank" rel="noopener"'
 def lijst(l): return "<ul>"+"".join(f'<li><a href="{h(u)}"{ext(u)}>{h(n)}</a></li>' for n,u in l)+"</ul>"
 def kleur(v): return f'--bg:{v["bg"]};--fg:{v["fg"]}'
+NAMEN={k:dict(naam=v["naam"],bg=v["bg"],fg=v["fg"]) for k,v in V.items()}|{"kk":dict(naam="Kultureel Konvent",bg="#2a0b12",fg="#ffffff")}
 def pagina(f, titel, oms, main, bg="#fff", fg="#2a0b12", verborgen=False):
     nav="".join(f'<li><a href="{u}"{" aria-current=page" if u==f else ""}>{n}</a></li>' for u,n in NAV)
-    namen=json.dumps({k:v["naam"] for k,v in V.items()},ensure_ascii=False)
+    namen=json.dumps(NAMEN,ensure_ascii=False)
     return f'''<!DOCTYPE html>
 <html lang="nl-BE">
 <head>
@@ -75,13 +76,13 @@ def pagina(f, titel, oms, main, bg="#fff", fg="#2a0b12", verborgen=False):
 <section><h3>In Gent</h3>{lijst(GENT)}</section>
 </div><small>© Kultureel Konvent</small></footer>
 <script>window.VERENIGINGEN={namen}</script>
-<script src="evenementen.js"></script><script src="site.js"></script>
+<script src="dsa.js"></script><script src="evenementen.js"></script><script src="site.js"></script>
 </body></html>'''
 
 def week(kop):
     r="".join(f'<li><a href="{k}.html"><b>{d}</b><b class="t">{t}</b><b>{V[k]["naam"]}</b><span>{z}</span></a></li>' for d,t,k,z in WEEK)
     return f'<section class="band week"><header><h2>{kop}</h2><p>GUHO, GUK, GUSO en GUDc repeteren elke week in studentenhuis De&nbsp;Therminal.</p></header><ul>{r}</ul></section>'
-LEEG='''<div class="leeg"><h3>Er staan nu geen nieuwe evenementen op de agenda.</h3><p>Volg ons op <a href="https://www.instagram.com/kultureelkonvent/" target="_blank" rel="noopener">Instagram</a>, of kijk op de pagina van een vereniging voor hun eigen kanalen.</p></div>'''
+LEEG='''<div class="leeg"><h3>Er staan nu geen nieuwe concerten of voorstellingen op de agenda.</h3><p>Volg ons op <a href="https://www.instagram.com/kultureelkonvent/" target="_blank" rel="noopener">Instagram</a>, of kijk op de pagina van een vereniging voor hun eigen kanalen.</p></div>'''
 
 P={}
 # ---------- home ----------
@@ -120,7 +121,12 @@ for k,v in V.items():
 # ---------- agenda, Therminal, bestuur ----------
 P["evenementen.html"]=pagina("evenementen.html","Agenda · Kultureel Konvent","Concerten, voorstellingen en andere evenementen van de culturele studentenverenigingen in Gent.",f'''
 <section class="ptop"><h1>Agenda</h1><p>Concerten, voorstellingen en andere evenementen van onze verenigingen.</p></section>
-<section class="band agenda"><div id="agenda-lijst">{LEEG}</div><div id="agenda-voorbij" class="voorbij" hidden><h2 class="tussen">Voorbij</h2><div></div></div></section>''',"#f08500","#1c070c")
+<section class="band kal" id="kalender" hidden><header><h2 class="maand" aria-live="polite"></h2><div><button type="button" class="vorige" aria-label="Vorige maand"></button><button type="button" class="volgende" aria-label="Volgende maand"></button></div></header>
+<div class="filter soorten" role="group" aria-label="Soort activiteit"></div><div class="filter wie" role="group" aria-label="Vereniging"></div>
+<div class="week-kop" aria-hidden="true">{"".join(f"<span>{d}</span>" for d in "maandag dinsdag woensdag donderdag vrijdag zaterdag zondag".split())}</div><ul class="dagen"></ul>
+<p class="geen" hidden>Geen activiteiten in deze maand met deze keuze.</p></section>
+<dialog id="dag" aria-labelledby="dag-titel"><button type="button" class="sluit">Sluiten</button><h2 id="dag-titel"></h2><div></div></dialog>
+<section class="band agenda"><h2>Binnenkort</h2><div id="agenda-lijst">{LEEG}</div><div id="agenda-voorbij" class="voorbij" hidden><h2 class="tussen">Voorbij</h2><div></div></div></section>''',"#f08500","#1c070c")
 P["Therminal.html"]=pagina("Therminal.html","De Therminal · Kultureel Konvent","Studentenhuis De Therminal: adres en wekelijkse repetities van GUHO, GUK, GUSO en GUDc.",f'''
 <section class="ptop"><h1>De Therminal</h1><p>Studentenhuis De Therminal op de Hoveniersberg is samen met de Overpoort zowat het centrale punt in het Gentse verenigingsleven.</p></section>
 {week("Wekelijkse repetities")}
@@ -152,9 +158,10 @@ beeld={"beeld/"+p.name:klein(p) for p in sorted((SITE/"beeld").glob("*.webp"))}
 css=(SITE/"stijl.css").read_text().replace("fonts/familjen.woff2",uri(SITE/"fonts/familjen.woff2","font/woff2"))
 body={f:[re.search(r"<title>(.*?)</title>",s)[1],re.search(r'<body style="(.*?)"',s)[1],re.search(r"(?s)<body[^>]*>(.*?)<script>",s)[1].replace("statuten_kultk_2026.pdf","https://kultureelkonvent.ugent.be/statuten_kultk_2026.pdf")] for f,s in P.items() if f[:-5] not in V or f[:-5] in Z}
 veilig=lambda o: json.dumps(o,ensure_ascii=False).replace("</","<\\/")
-js=(SITE/"site.js").read_text().replace("\nstart();","")
+js=(SITE/"site.js").read_text().replace("\nstart();\n","\n")
 (ROOT/"voorbeeld.html").write_text(f'''<!DOCTYPE html><html lang="nl-BE"><head><meta charset="utf-8"><title>Kultureel Konvent</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head><body><div id="app"></div>
-<script>window.VERENIGINGEN={veilig({k:v["naam"] for k,v in V.items()})};
+<script>window.VERENIGINGEN={veilig(NAMEN)};
+{(SITE/"dsa.js").read_text()}
 {(SITE/"evenementen.js").read_text()}
 {js}
 const PAG={veilig(body)},BEELD={veilig(beeld)};
